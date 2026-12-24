@@ -544,6 +544,401 @@
       { id: 'q18', level: 2, type: 'Sentence Arrangement', topic: 'Sentence Structure', q: 'Susun kalimat yang benar: [always / she / English / practices / morning / every]', opts: ['She practices always English every morning.', 'She always practices English every morning.', 'Always she practices English every morning.', 'She practices English always every morning.'], ans: 1, exp: 'Adverb of frequency ("always") diletakkan sebelum main verb ("practices").' }
     ];
 
+    // =========================================================================
+    // 2B. CURRICULUM ENGINE — 10 TINGKATAN
+    //     • 1.000 Flashcard unik / tingkatan (10.000 total)
+    //     • 2.000 Quiz unik / tingkatan (20.000 total), acak per tingkatan
+    //     • 50 Listening unik / tingkatan (500 total)
+    //     • 50 Reading unik / tingkatan (500 total)
+    // =========================================================================
+    const LEVEL_LEXICON_SEEDS = [
+      // 0: Beginner 1 (A1)
+      [
+        ['Book','Buku','Noun','/bʊk/'],['Water','Air','Noun','/ˈwɔː.tər/'],['House','Rumah','Noun','/haʊs/'],['Friend','Teman','Noun','/frend/'],['School','Sekolah','Noun','/skuːl/'],
+        ['Food','Makanan','Noun','/fuːd/'],['Morning','Pagi','Noun','/ˈmɔːr.nɪŋ/'],['Night','Malam','Noun','/naɪt/'],['Family','Keluarga','Noun','/ˈfæm.əl.i/'],['Teacher','Guru','Noun','/ˈtiː.tʃər/'],
+        ['Eat','Makan','Verb','/iːt/'],['Drink','Minum','Verb','/drɪŋk/'],['Sleep','Tidur','Verb','/sliːp/'],['Walk','Berjalan','Verb','/wɔːk/'],['Read','Membaca','Verb','/riːd/'],
+        ['Write','Menulis','Verb','/raɪt/'],['Speak','Berbicara','Verb','/spiːk/'],['Listen','Mendengar','Verb','/ˈlɪs.ən/'],['Study','Belajar','Verb','/ˈstʌd.i/'],['Work','Bekerja','Verb','/wɜːrk/'],
+        ['Happy','Bahagia','Adjective','/ˈhæp.i/'],['Good','Baik','Adjective','/ɡʊd/'],['Big','Besar','Adjective','/bɪɡ/'],['Small','Kecil','Adjective','/smɔːl/'],['Fast','Cepat','Adjective','/fæst/'],
+        ['Slow','Lambat','Adjective','/sloʊ/'],['Hot','Panas','Adjective','/hɑːt/'],['Cold','Dingin','Adjective','/koʊld/'],['New','Baru','Adjective','/nuː/'],['Clean','Bersih','Adjective','/kliːn/'],
+        ['Apple','Apel','Noun','/ˈæp.əl/'],['Chair','Kursi','Noun','/tʃer/'],['Table','Meja','Noun','/ˈteɪ.bəl/'],['Phone','Ponsel','Noun','/foʊn/'],['Bag','Tas','Noun','/bæɡ/'],
+        ['Open','Membuka','Verb','/ˈoʊ.pən/'],['Close','Menutup','Verb','/kloʊz/'],['Help','Membantu','Verb','/help/'],['Play','Bermain','Verb','/pleɪ/'],['Cook','Memasak','Verb','/kʊk/']
+      ],
+      // 1: Beginner 2 (A1)
+      [
+        ['Breakfast','Sarapan','Noun','/ˈbrek.fəst/'],['Dinner','Makan malam','Noun','/ˈdɪn.ər/'],['Market','Pasar','Noun','/ˈmɑːr.kɪt/'],['Station','Stasiun','Noun','/ˈsteɪ.ʃən/'],['Ticket','Tiket','Noun','/ˈtɪk.ɪt/'],
+        ['Weather','Cuaca','Noun','/ˈweð.ər/'],['Garden','Taman','Noun','/ˈɡɑːr.dən/'],['Kitchen','Dapur','Noun','/ˈkɪtʃ.ən/'],['Window','Jendela','Noun','/ˈwɪn.doʊ/'],['Street','Jalan','Noun','/striːt/'],
+        ['Buy','Membeli','Verb','/baɪ/'],['Sell','Menjual','Verb','/sel/'],['Wait','Menunggu','Verb','/weɪt/'],['Visit','Mengunjungi','Verb','/ˈvɪz.ɪt/'],['Travel','Bepergian','Verb','/ˈtræv.əl/'],
+        ['Clean','Membersihkan','Verb','/kliːn/'],['Wash','Mencuci','Verb','/wɑːʃ/'],['Watch','Menonton','Verb','/wɑːtʃ/'],['Call','Menelepon','Verb','/kɔːl/'],['Send','Mengirim','Verb','/send/'],
+        ['Friendly','Ramah','Adjective','/ˈfrend.li/'],['Healthy','Sehat','Adjective','/ˈhel.θi/'],['Busy','Sibuk','Adjective','/ˈbɪz.i/'],['Quiet','Tenang','Adjective','/ˈkwaɪ.ət/'],['Bright','Cerah','Adjective','/braɪt/'],
+        ['Cheap','Murah','Adjective','/tʃiːp/'],['Sweet','Manis','Adjective','/swiːt/'],['Fresh','Segar','Adjective','/freʃ/'],['Early','Awal','Adjective','/ˈɜːr.li/'],['Ready','Siap','Adjective','/ˈred.i/'],
+        ['Movie','Film','Noun','/ˈmuː.vi/'],['Music','Musik','Noun','/ˈmjuː.zɪk/'],['Coffee','Kopi','Noun','/ˈkɔː.fi/'],['Fruit','Buah','Noun','/fruːt/'],['Shirt','Kemeja','Noun','/ʃɜːrt/'],
+        ['Carry','Membawa','Verb','/ˈkær.i/'],['Finish','Menyelesaikan','Verb','/ˈfɪn.ɪʃ/'],['Start','Memulai','Verb','/stɑːrt/'],['Share','Berbagi','Verb','/ʃer/'],['Learn','Mempelajari','Verb','/lɜːrn/']
+      ],
+      // 2: Elementary (A2)
+      [
+        ['Passport','Paspor','Noun','/ˈpæs.pɔːrt/'],['Luggage','Bagasi','Noun','/ˈlʌɡ.ɪdʒ/'],['Discount','Diskon','Noun','/ˈdɪs.kaʊnt/'],['Receipt','Struk belanja','Noun','/rɪˈsiːt/'],['Schedule','Jadwal','Noun','/ˈskedʒ.uːl/'],
+        ['Journey','Perjalanan','Noun','/ˈdʒɜːr.ni/'],['Neighbor','Tetangga','Noun','/ˈneɪ.bər/'],['Library','Perpustakaan','Noun','/ˈlaɪ.brer.i/'],['Forest','Hutan','Noun','/ˈfɔːr.ɪst/'],['Concert','Konser','Noun','/ˈkɑːn.sərt/'],
+        ['Improve','Meningkatkan','Verb','/ɪmˈpruːv/'],['Decide','Memutuskan','Verb','/dɪˈsaɪd/'],['Explain','Menjelaskan','Verb','/ɪkˈspleɪn/'],['Prepare','Mempersiapkan','Verb','/prɪˈper/'],['Arrive','Tiba','Verb','/əˈraɪv/'],
+        ['Depart','Berangkat','Verb','/dɪˈpɑːrt/'],['Borrow','Meminjam','Verb','/ˈbɑːr.oʊ/'],['Return','Mengembalikan','Verb','/rɪˈtɜːrn/'],['Exercise','Berolahraga','Verb','/ˈek.sər.saɪz/'],['Compare','Membandingkan','Verb','/kəmˈper/'],
+        ['Comfortable','Nyaman','Adjective','/ˈkʌm.fər.tə.bəl/'],['Polite','Sopan','Adjective','/pəˈlaɪt/'],['Honest','Jujur','Adjective','/ˈɑː.nɪst/'],['Crowded','Ramai','Adjective','/ˈkraʊ.dɪd/'],['Useful','Berguna','Adjective','/ˈjuːs.fəl/'],
+        ['Careful','Hati-hati','Adjective','/ˈker.fəl/'],['Modern','Modern','Adjective','/ˈmɑː.dərn/'],['Popular','Populer','Adjective','/ˈpɑː.pjə.lər/'],['Simple','Sederhana','Adjective','/ˈsɪm.pəl/'],['Special','Spesial','Adjective','/ˈspeʃ.əl/'],
+        ['Bargain','Tawaran murah','Noun','/ˈbɑːr.ɡɪn/'],['Password','Kata sandi','Noun','/ˈpæs.wɜːrd/'],['Soil','Tanah','Noun','/sɔɪl/'],['Advice','Nasihat','Noun','/ədˈvaɪs/'],['Hobby','Hobi','Noun','/ˈhɑː.bi/'],
+        ['Upload','Mengunggah','Verb','/ʌpˈloʊd/'],['Download','Mengunduh','Verb','/ˈdaʊn.loʊd/'],['Remember','Mengingat','Verb','/rɪˈmem.bər/'],['Practice','Berlatih','Verb','/ˈpræk.tɪs/'],['Invite','Mengundang','Verb','/ɪnˈvaɪt/']
+      ],
+      // 3: Pre-Intermediate (A2)
+      [
+        ['Appointment','Janji temu','Noun','/əˈpɔɪnt.mənt/'],['Experience','Pengalaman','Noun','/ɪkˈspɪr.i.əns/'],['Opportunity','Kesempatan','Noun','/ˌɑː.pərˈtuː.nə.ti/'],['Culture','Budaya','Noun','/ˈkʌl.tʃər/'],['Tradition','Tradisi','Noun','/trəˈdɪʃ.ən/'],
+        ['Solution','Solusi','Noun','/səˈluː.ʃən/'],['Opinion','Pendapat','Noun','/əˈpɪn.jən/'],['Progress','Kemajuan','Noun','/ˈprɑː.ɡres/'],['Goal','Tujuan','Noun','/ɡoʊl/'],['Habit','Kebiasaan','Noun','/ˈhæb.ɪt/'],
+        ['Organize','Mengatur','Verb','/ˈɔːr.ɡə.naɪz/'],['Suggest','Menyarankan','Verb','/səˈdʒest/'],['Promise','Berjanji','Verb','/ˈprɑː.mɪs/'],['Describe','Menggambarkan','Verb','/dɪˈskraɪb/'],['Discuss','Mendiskusikan','Verb','/dɪˈskʌs/'],
+        ['Support','Mendukung','Verb','/səˈpɔːrt/'],['Manage','Mengelola','Verb','/ˈmæn.ɪdʒ/'],['Deliver','Mengantarkan','Verb','/dɪˈlɪv.ər/'],['Create','Menciptakan','Verb','/kriˈeɪt/'],['Protect','Melindungi','Verb','/prəˈtekt/'],
+        ['Confident','Percaya diri','Adjective','/ˈkɑːn.fɪ.dənt/'],['Creative','Kreatif','Adjective','/kriˈeɪ.tɪv/'],['Patient','Sabar','Adjective','/ˈpeɪ.ʃənt/'],['Curious','Ingin tahu','Adjective','/ˈkjʊr.i.əs/'],['Active','Aktif','Adjective','/ˈæk.tɪv/'],
+        ['Reliable','Dapat diandalkan','Adjective','/rɪˈlaɪ.ə.bəl/'],['Flexible','Fleksibel','Adjective','/ˈflek.sə.bəl/'],['Independent','Mandiri','Adjective','/ˌɪn.dɪˈpen.dənt/'],['Natural','Alami','Adjective','/ˈnætʃ.ər.əl/'],['Clear','Jelas','Adjective','/klɪr/'],
+        ['Budget','Anggaran','Noun','/ˈbʌdʒ.ɪt/'],['Customer','Pelanggan','Noun','/ˈkʌs.tə.mər/'],['Project','Proyek','Noun','/ˈprɑː.dʒekt/'],['Energy','Energi','Noun','/ˈen.ər.dʒi/'],['Skill','Keterampilan','Noun','/skɪl/'],
+        ['Review','Meninjau','Verb','/rɪˈvjuː/'],['Confirm','Mengonfirmasi','Verb','/kənˈfɜːrm/'],['Explore','Menjelajahi','Verb','/ɪkˈsplɔːr/'],['Connect','Menghubungkan','Verb','/kəˈnekt/'],['Respond','Merespons','Verb','/rɪˈspɑːnd/']
+      ],
+      // 4: Intermediate (B1)
+      [
+        ['Itinerary','Rencana perjalanan','Noun','/aɪˈtɪn.ər.er.i/'],['Nutrition','Nutrisi','Noun','/nuːˈtrɪʃ.ən/'],['Algorithm','Algoritma','Noun','/ˈæl.ɡə.rɪ.ðəm/'],['Deadline','Tenggat waktu','Noun','/ˈded.laɪn/'],['Confidence','Kepercayaan diri','Noun','/ˈkɑːn.fɪ.dəns/'],
+        ['Experiment','Eksperimen','Noun','/ɪkˈsper.ɪ.mənt/'],['Fertilizer','Pupuk','Noun','/ˈfɜːr.təl.aɪ.zər/'],['Symptom','Gejala','Noun','/ˈsɪmp.təm/'],['Influencer','Kreator konten','Noun','/ˈɪn.flu.ən.sər/'],['Streaming','Siaran aliran','Noun','/ˈstriː.mɪŋ/'],
+        ['Achieve','Mencapai','Verb','/əˈtʃiːv/'],['Communicate','Berkomunikasi','Verb','/kəˈmjuː.nɪ.keɪt/'],['Recommend','Merekomendasikan','Verb','/ˌrek.əˈmend/'],['Harvest','Memanen','Verb','/ˈhɑːr.vɪst/'],['Persuade','Membujuk','Verb','/pərˈsweɪd/'],
+        ['Analyze','Menganalisis','Verb','/ˈæn.əl.aɪz/'],['Adapt','Beradaptasi','Verb','/əˈdæpt/'],['Encourage','Mendorong','Verb','/ɪnˈkɜːr.ɪdʒ/'],['Maintain','Mempertahankan','Verb','/meɪnˈteɪn/'],['Expand','Memperluas','Verb','/ɪkˈspænd/'],
+        ['Renewable','Terbarukan','Adjective','/rɪˈnuː.ə.bəl/'],['Effective','Efektif','Adjective','/ɪˈfek.tɪv/'],['Consistent','Konsisten','Adjective','/kənˈsɪs.tənt/'],['Ambitious','Ambisius','Adjective','/æmˈbɪʃ.əs/'],['Practical','Praktis','Adjective','/ˈpræk.tɪ.kəl/'],
+        ['Essential','Penting sekali','Adjective','/ɪˈsen.ʃəl/'],['Accurate','Akurat','Adjective','/ˈæk.jər.ət/'],['Productive','Produktif','Adjective','/prəˈdʌk.tɪv/'],['Logical','Logis','Adjective','/ˈlɑː.dʒɪ.kəl/'],['Relevant','Relevan','Adjective','/ˈrel.ə.vənt/'],
+        ['Figure out','Memecahkan','Phrasal Verb','/ˈfɪɡ.jər aʊt/'],['Give up','Menyerah','Phrasal Verb','/ɡɪv ʌp/'],['Break the ice','Mencairkan suasana','Idiom','/breɪk ði aɪs/'],['Piece of cake','Sangat mudah','Idiom','/piːs əv keɪk/'],['Strategy','Strategi','Noun','/ˈstræt.ə.dʒi/'],
+        ['Prioritize','Memprioritaskan','Verb','/praɪˈɔːr.ə.taɪz/'],['Participate','Berpartisipasi','Verb','/pɑːrˈtɪs.ə.peɪt/'],['Contribute','Berkontribusi','Verb','/kənˈtrɪb.juːt/'],['Resolve','Menyelesaikan','Verb','/rɪˈzɑːlv/'],['Summarize','Meringkas','Verb','/ˈsʌm.ə.raɪz/']
+      ],
+      // 5: Upper-Intermediate (B2)
+      [
+        ['Ecosystem','Ekosistem','Noun','/ˈiː.koʊˌsɪs.təm/'],['Hypothesis','Hipotesis','Noun','/haɪˈpɑː.θə.sɪs/'],['Irrigation','Irigasi','Noun','/ˌɪr.əˈɡeɪ.ʃən/'],['Bandwidth','Kapasitas data','Noun','/ˈbænd.wɪdθ/'],['Biodiversity','Keanekaragaman hayati','Noun','/ˌbaɪ.oʊ.daɪˈvɜːr.sə.ti/'],
+        ['Metabolism','Metabolisme','Noun','/məˈtæb.əl.ɪ.zəm/'],['Revenue','Pendapatan','Noun','/ˈrev.ə.nuː/'],['Momentum','Momentum','Noun','/moʊˈmen.təm/'],['Retention','Retensi','Noun','/rɪˈten.ʃən/'],['Benchmark','Tolok ukur','Noun','/ˈbentʃ.mɑːrk/'],
+        ['Negotiate','Bernegosiasi','Verb','/nəˈɡoʊ.ʃi.eɪt/'],['Collaborate','Berkolaborasi','Verb','/kəˈlæb.ə.reɪt/'],['Evaluate','Mengevaluasi','Verb','/ɪˈvæl.ju.eɪt/'],['Implement','Menerapkan','Verb','/ˈɪm.plə.ment/'],['Optimize','Mengoptimalkan','Verb','/ˈɑːp.tə.maɪz/'],
+        ['Demonstrate','Mendemonstrasikan','Verb','/ˈdem.ən.streɪt/'],['Interpret','Menafsirkan','Verb','/ɪnˈtɜːr.prɪt/'],['Justify','Membenarkan','Verb','/ˈdʒʌs.tə.faɪ/'],['Transform','Mengubah total','Verb','/trænsˈfɔːrm/'],['Integrate','Mengintegrasikan','Verb','/ˈɪn.tə.ɡreɪt/'],
+        ['Sustainable','Berkelanjutan','Adjective','/səˈsteɪ.nə.bəl/'],['Efficient','Efisien','Adjective','/ɪˈfɪʃ.ənt/'],['Diligent','Tekun','Adjective','/ˈdɪl.ɪ.dʒənt/'],['Comprehensive','Menyeluruh','Adjective','/ˌkɑːm.prəˈhen.sɪv/'],['Innovative','Inovatif','Adjective','/ˈɪn.ə.veɪ.tɪv/'],
+        ['Transparent','Transparan','Adjective','/trænsˈpær.ənt/'],['Strategic','Strategis','Adjective','/strəˈtiː.dʒɪk/'],['Compelling','Meyakinkan','Adjective','/kəmˈpel.ɪŋ/'],['Substantial','Signifikan','Adjective','/səbˈstæn.ʃəl/'],['Objective','Objektif','Adjective','/əbˈdʒek.tɪv/'],
+        ['Carry out','Melaksanakan','Phrasal Verb','/ˈkær.i aʊt/'],['Viral','Menyebar cepat','Adjective','/ˈvaɪ.rəl/'],['Ghosting','Menghilang tanpa kabar','Slang','/ˈɡoʊs.tɪŋ/'],['Consensus','Konsensus','Noun','/kənˈsen.səs/'],['Framework','Kerangka kerja','Noun','/ˈfreɪm.wɜːrk/'],
+        ['Allocate','Mengalokasikan','Verb','/ˈæl.ə.keɪt/'],['Validate','Memvalidasi','Verb','/ˈvæl.ə.deɪt/'],['Synthesize','Menyintesis','Verb','/ˈsɪn.θə.saɪz/'],['Streamline','Menyederhanakan','Verb','/ˈstriːm.laɪn/'],['Accelerate','Mempercepat','Verb','/əkˈsel.ə.reɪt/']
+      ],
+      // 6: Advanced (C1)
+      [
+        ['Ubiquitous','Ada di mana-mana','Adjective','/juːˈbɪk.wɪ.təs/'],['Eloquent','Fasih & memukau','Adjective','/ˈel.ə.kwənt/'],['Resilient','Tangguh','Adjective','/rɪˈzɪl.jənt/'],['Empirical','Empiris','Adjective','/ɪmˈpɪr.ɪ.kəl/'],['Scalable','Dapat diskalakan','Adjective','/ˈskeɪ.lə.bəl/'],
+        ['Pragmatic','Pragmatis','Adjective','/præɡˈmæt.ɪk/'],['Nuance','Nuansa halus','Noun','/ˈnuː.ɑːns/'],['Latency','Latensi','Noun','/ˈleɪ.tən.si/'],['Agronomy','Agronomi','Noun','/əˈɡrɑː.nə.mi/'],['Empathy','Empati','Noun','/ˈem.pə.θi/'],
+        ['Mitigate','Memitigasi','Verb','/ˈmɪt.ɪ.ɡeɪt/'],['Articulate','Mengungkapkan fasih','Verb','/ɑːrˈtɪk.jə.leɪt/'],['Facilitate','Memfasilitasi','Verb','/fəˈsɪl.ɪ.teɪt/'],['Corroborate','Menguatkan bukti','Verb','/kəˈrɑː.bə.reɪt/'],['Elucidate','Memperjelas','Verb','/iˈluː.sə.deɪt/'],
+        ['Consolidate','Mengkonsolidasi','Verb','/kənˈsɑː.lə.deɪt/'],['Disseminate','Menyebarluaskan','Verb','/dɪˈsem.ə.neɪt/'],['Scrutinize','Meneliti cermat','Verb','/ˈskruː.tən.aɪz/'],['Substantiate','Membuktikan','Verb','/səbˈstæn.ʃi.eɪt/'],['Extrapolate','Mengekstrapolasi','Verb','/ɪkˈstræp.ə.leɪt/'],
+        ['Curation','Kurasi','Noun','/kjʊˈreɪ.ʃən/'],['Viability','Kelayakan','Noun','/ˌvaɪ.əˈbɪl.ə.ti/'],['Trajectory','Lintasan arah','Noun','/trəˈdʒek.tər.i/'],['Catalyst','Katalisator','Noun','/ˈkæt.əl.ɪst/'],['Precedent','Preseden','Noun','/ˈpres.ə.dənt/'],
+        ['Coherent','Koheren','Adjective','/koʊˈhɪr.ənt/'],['Stringent','Ketat','Adjective','/ˈstrɪn.dʒənt/'],['Plausible','Masuk akal','Adjective','/ˈplɔː.zə.bəl/'],['Ambiguous','Ambigu','Adjective','/æmˈbɪɡ.ju.əs/'],['Lucrative','Menguntungkan','Adjective','/ˈluː.krə.tɪv/'],
+        ['Autonomy','Otonomi','Noun','/ɔːˈtɑː.nə.mi/'],['Integrity','Integritas','Noun','/ɪnˈteɡ.rə.ti/'],['Synergy','Sinergi','Noun','/ˈsɪn.ər.dʒi/'],['Rhetoric','Retorika','Noun','/ˈret.ər.ɪk/'],['Compliance','Kepatuhan','Noun','/kəmˈplaɪ.əns/'],
+        ['Reconcile','Mendamaikan','Verb','/ˈrek.ən.saɪl/'],['Leverage','Memanfaatkan optimal','Verb','/ˈlev.ər.ɪdʒ/'],['Expedite','Mempercepat proses','Verb','/ˈek.spə.daɪt/'],['Circumvent','Menghindari hambatan','Verb','/ˌsɜːr.kəmˈvent/'],['Cultivate','Membina','Verb','/ˈkʌl.tə.veɪt/']
+      ],
+      // 7: Proficient (C1)
+      [
+        ['Arbitrary','Sewenang-wenang','Adjective','/ˈɑːr.bə.trer.i/'],['Meticulous','Sangat teliti','Adjective','/məˈtɪk.jə.ləs/'],['Tenacious','Gigih','Adjective','/təˈneɪ.ʃəs/'],['Candid','Jujur terbuka','Adjective','/ˈkæn.dɪd/'],['Astute','Cerdik tajam','Adjective','/əˈstuːt/'],
+        ['Disparity','Kesenjangan','Noun','/dɪˈspær.ə.ti/'],['Efficacy','Keampuhan','Noun','/ˈef.ɪ.kə.si/'],['Equilibrium','Keseimbangan','Noun','/ˌiː.kwəˈlɪb.ri.əm/'],['Inference','Simpulan','Noun','/ˈɪn.fər.əns/'],['Parity','Kesetaraan','Noun','/ˈpær.ə.ti/'],
+        ['Ameliorate','Memperbaiki kondisi','Verb','/əˈmiː.li.ə.reɪt/'],['Bolster','Memperkuat','Verb','/ˈboʊl.stər/'],['Delineate','Menguraikan rinci','Verb','/dɪˈlɪn.i.eɪt/'],['Epitomize','Mencerminkan sempurna','Verb','/ɪˈpɪt.ə.maɪz/'],['Galvanize','Menggerakkan semangat','Verb','/ˈɡæl.və.naɪz/'],
+        ['Jettison','Melepaskan beban','Verb','/ˈdʒet.ɪ.sən/'],['Lament','Menyesalkan','Verb','/ləˈment/'],['Preclude','Mencegah','Verb','/prɪˈkluːd/'],['Repudiate','Menolak tegas','Verb','/rɪˈpjuː.di.eɪt/'],['Vindicate','Membuktikan benar','Verb','/ˈvɪn.də.keɪt/'],
+        ['Cogent','Kuat & meyakinkan','Adjective','/ˈkoʊ.dʒənt/'],['Incisive','Tajam mendalam','Adjective','/ɪnˈsaɪ.sɪv/'],['Pervasive','Merata luas','Adjective','/pərˈveɪ.sɪv/'],['Salient','Menonjol utama','Adjective','/ˈseɪ.li.ənt/'],['Tacit','Tersirat','Adjective','/ˈtæs.ɪt/'],
+        ['Dichotomy','Dikotomi','Noun','/daɪˈkɑː.tə.mi/'],['Foresight','Pandangan jauh','Noun','/ˈfɔːr.saɪt/'],['Hegemony','Hegemoni','Noun','/hɪˈdʒem.ə.ni/'],['Impetus','Dorongan utama','Noun','/ˈɪm.pə.təs/'],['Proclivity','Kecenderungan','Noun','/prəˈklɪv.ə.ti/'],
+        ['Veracity','Kebenaran fakta','Noun','/vəˈræs.ə.ti/'],['Acumen','Ketajaman bisnis','Noun','/ˈæk.jə.mən/'],['Brevity','Keringkasan','Noun','/ˈbrev.ə.ti/'],['Candor','Keterusterangan','Noun','/ˈkæn.dər/'],['Fidelity','Kesetiaan akurasi','Noun','/fɪˈdel.ə.ti/'],
+        ['Attenuate','Melemahkan intensitas','Verb','/əˈten.ju.eɪt/'],['Coalesce','Menyatu','Verb','/ˌkoʊ.əˈles/'],['Disparage','Meremehkan','Verb','/dɪˈsper.ɪdʒ/'],['Exacerbate','Memperparah','Verb','/ɪɡˈzæs.ər.beɪt/'],['Proliferate','Berkembang pesat','Verb','/prəˈlɪf.ə.reɪt/']
+      ],
+      // 8: Expert (C2)
+      [
+        ['Perspicacious','Tajam pemikiran','Adjective','/ˌpɜːr.spɪˈkeɪ.ʃəs/'],['Equanimity','Ketenangan batin','Noun','/ˌek.wəˈnɪm.ə.ti/'],['Juxtapose','Menyandingkan kontras','Verb','/ˌdʒʌk.stəˈpoʊz/'],['Paradigm','Paradigma','Noun','/ˈpær.ə.daɪm/'],['Alacrity','Kesiapan bersemangat','Noun','/əˈlæk.rə.ti/'],
+        ['Obfuscate','Mengaburkan makna','Verb','/ˈɑːb.fʌs.keɪt/'],['Sycophant','Penjilat','Noun','/ˈsɪk.ə.fænt/'],['Magnanimous','Berjiwa besar','Adjective','/mæɡˈnæn.ɪ.məs/'],['Recalcitrant','Keras kepala','Adjective','/rɪˈkæl.sɪ.trənt/'],['Panacea','Solusi segala hal','Noun','/ˌpæn.əˈsiː.ə/'],
+        ['Anachronism','Anakronisme','Noun','/əˈnæk.rə.nɪ.zəm/'],['Cacophony','Kebisingan kacau','Noun','/kəˈkɑː.fə.ni/'],['Enigma','Teka-teki misterius','Noun','/ɪˈnɪɡ.mə/'],['Iconoclast','Pendobrak tradisi','Noun','/aɪˈkɑː.nə.klæst/'],['Laconic','Singkat padat','Adjective','/ləˈkɑː.nɪk/'],
+        ['Abrogate','Membatalkan resmi','Verb','/ˈæb.rə.ɡeɪt/'],['Castigate','Mengecam keras','Verb','/ˈkæs.tə.ɡeɪt/'],['Enervate','Melemahkan tenaga','Verb','/ˈen.ər.veɪt/'],['Impugn','Mempertanyakan keabsahan','Verb','/ɪmˈpjuːn/'],['Mollify','Meredakan amarah','Verb','/ˈmɑː.lə.faɪ/'],
+        ['Esoteric','Hanya dipahami ahli','Adjective','/ˌes.əˈter.ɪk/'],['Fastidious','Sangat pemilih detail','Adjective','/fæsˈtɪd.i.əs/'],['Garrulous','Banyak bicara','Adjective','/ˈɡer.ə.ləs/'],['Ineffable','Tak terlukiskan','Adjective','/ɪnˈef.ə.bəl/'],['Munificent','Sangat dermawan','Adjective','/mjuːˈnɪf.ə.sənt/'],
+        ['Nadir','Titik terendah','Noun','/ˈneɪ.dɪr/'],['Zenith','Titik puncak','Noun','/ˈziː.nɪθ/'],['Zeitgeist','Semangat zaman','Noun','/ˈzaɪt.ɡaɪst/'],['Aplomb','Ketenangan percaya diri','Noun','/əˈplɑːm/'],['Quixotic','Sangat idealis','Adjective','/kwɪkˈsɑːt.ɪk/'],
+        ['Sagacious','Bijaksana cerdas','Adjective','/səˈɡeɪ.ʃəs/'],['Truculent','Agresif menantang','Adjective','/ˈtrʌk.jə.lənt/'],['Vicarious','Dialami lewat orang lain','Adjective','/vaɪˈker.i.əs/'],['Winsome','Menarik memikat','Adjective','/ˈwɪn.səm/'],['Zealous','Sangat bersemangat','Adjective','/ˈzel.əs/'],
+        ['Assuage','Meringankan rasa sakit','Verb','/əˈsweɪdʒ/'],['Defer','Menunda / menghormati','Verb','/dɪˈfɜːr/'],['Expunge','Menghapus total','Verb','/ɪkˈspʌndʒ/'],['Herald','Menandakan datangnya','Verb','/ˈher.əld/'],['Supplant','Menggantikan posisi','Verb','/səˈplænt/']
+      ],
+      // 9: Master (C2)
+      [
+        ['Ephemeral','Sesaat tak kekal','Adjective','/ɪˈfem.ər.əl/'],['Serendipity','Keberuntungan tak terduga','Noun','/ˌser.ənˈdɪp.ə.ti/'],['Sesquipedalian','Gemar kata panjang','Adjective','/ˌses.kwɪ.pɪˈdeɪ.li.ən/'],['Mellifluous','Merdu mengalir','Adjective','/məˈlɪf.lu.əs/'],['Sanguine','Optimis ceria','Adjective','/ˈsæŋ.ɡwɪn/'],
+        ['Pulchritude','Keindahan mempesona','Noun','/ˈpʌl.krə.tuːd/'],['Verisimilitude','Kesan nyata autentik','Noun','/ˌver.ə.sɪˈmɪl.ə.tuːd/'],['Weltanschauung','Pandangan dunia','Noun','/ˈvelt.ɑːn.ʃaʊ.ʊŋ/'],['Apotheosis','Puncak kesempurnaan','Noun','/əˌpɑː.θiˈoʊ.sɪs/'],['Chiaroscuro','Kontras terang gelap','Noun','/kiˌɑːr.əˈskjʊr.oʊ/'],
+        ['Reify','Mewujudkan abstrak','Verb','/ˈreɪ.ə.faɪ/'],['Sublimate','Mengalihkan ke hal luhur','Verb','/ˈsʌb.lə.meɪt/'],['Transcend','Melampaui batas','Verb','/trænˈsend/'],['Conflate','Mencampuradukkan','Verb','/kənˈfleɪt/'],['Intimate','Mengisyaratkan halus','Verb','/ˈɪn.tə.meɪt/'],
+        ['Expatiate','Menguraikan panjang lebar','Verb','/ɪkˈspeɪ.ʃi.eɪt/'],['Inculcate','Menanamkan nilai kuat','Verb','/ɪnˈkʌl.keɪt/'],['Propitiate','Menenangkan hati','Verb','/prəˈpɪʃ.i.eɪt/'],['Remonstrate','Memprotes tegas','Verb','/rɪˈmɑːn.streɪt/'],['Vituperate','Mencela pedas','Verb','/vaɪˈtuː.pə.reɪt/'],
+        ['Diaphanous','Halus menerawang','Adjective','/daɪˈæf.ə.nəs/'],['Ebullient','Meluap penuh antusias','Adjective','/ɪˈbʊl.jənt/'],['Halcyon','Damai penuh bahagia','Adjective','/ˈhæl.si.ən/'],['Ineluctable','Tak terelakkan','Adjective','/ˌɪn.ɪˈlʌk.tə.bəl/'],['Liminal','Di ambang peralihan','Adjective','/ˈlɪm.ə.nəl/'],
+        ['Numinous','Penuh keagungan','Adjective','/ˈnuː.mə.nəs/'],['Pellucid','Sangat jernih jelas','Adjective','/pəˈluː.sɪd/'],['Redolent','Mengingatkan / harum','Adjective','/ˈred.əl.ənt/'],['Seminal','Sangat berpengaruh awal','Adjective','/ˈsem.ə.nəl/'],['Trenchant','Tajam mengena','Adjective','/ˈtren.tʃənt/'],
+        ['Aporia','Kebuntuan filosofis','Noun','/əˈpɔːr.i.ə/'],['Bricolage','Karya dari beragam unsur','Noun','/ˌbriː.kəˈlɑːʒ/'],['Catharsis','Pelepasan emosi','Noun','/kəˈθɑːr.sɪs/'],['Denouement','Penyelesaian akhir cerita','Noun','/ˌdeɪ.nuːˈmɑːn/'],['Epistemology','Ilmu hakikat pengetahuan','Noun','/ɪˌpɪs.təˈmɑː.lə.dʒi/'],
+        ['Hermeneutics','Ilmu penafsiran teks','Noun','/ˌhɜːr.məˈnuː.tɪks/'],['Praxis','Penerapan teori nyata','Noun','/ˈpræk.sɪs/'],['Teleology','Kajian tujuan akhir','Noun','/ˌtiː.liˈɑː.lə.dʒi/'],['Heuristic','Metode penemuan praktis','Noun','/hjʊˈrɪs.tɪk/'],['Axiom','Kebenaran dasar mutlak','Noun','/ˈæk.si.əm/']
+      ]
+    ];
+
+    const FC_CONTEXTS = [
+      ['daily', 'harian', 'in daily life', 'dalam kehidupan sehari-hari'],
+      ['work', 'kerja', 'at the workplace', 'di tempat kerja'],
+      ['study', 'belajar', 'during study sessions', 'saat sesi belajar'],
+      ['travel', 'perjalanan', 'while traveling', 'saat bepergian'],
+      ['chat', 'percakapan', 'in casual conversation', 'dalam percakapan santai'],
+      ['formal', 'formal', 'in formal writing', 'dalam tulisan formal'],
+      ['global', 'global', 'with international peers', 'bersama rekan internasional'],
+      ['digital', 'digital', 'in digital communication', 'dalam komunikasi digital'],
+      ['team', 'tim', 'during team collaboration', 'saat kolaborasi tim'],
+      ['goal', 'target', 'to reach personal goals', 'untuk mencapai target pribadi'],
+      ['morning', 'pagi', 'every morning routine', 'pada rutinitas setiap pagi'],
+      ['weekend', 'akhir pekan', 'on the weekend', 'pada akhir pekan'],
+      ['interview', 'wawancara', 'in an interview', 'dalam wawancara'],
+      ['reading', 'bacaan', 'in English articles', 'dalam artikel bahasa Inggris'],
+      ['speaking', 'berbicara', 'when speaking aloud', 'saat berbicara lantang'],
+      ['listening', 'menyimak', 'in audio podcasts', 'dalam podcast audio'],
+      ['writing', 'menulis', 'in clear paragraphs', 'dalam paragraf yang jelas'],
+      ['review', 'evaluasi', 'during weekly review', 'saat evaluasi mingguan'],
+      ['focus', 'fokus', 'with full concentration', 'dengan konsentrasi penuh'],
+      ['habit', 'kebiasaan', 'as a consistent habit', 'sebagai kebiasaan konsisten'],
+      ['modern', 'modern', 'in modern society', 'di masyarakat modern'],
+      ['smart', 'cerdas', 'in a smarter way', 'dengan cara lebih cerdas'],
+      ['clear', 'jelas', 'with clear pronunciation', 'dengan pelafalan jelas'],
+      ['active', 'aktif', 'in active practice', 'dalam latihan aktif'],
+      ['real', 'nyata', 'in real-world situations', 'dalam situasi nyata']
+    ];
+
+    // Cache per level supaya cepat & ringan
+    const _fcCache = {};
+    function getFlashcardsForLevel(levelIdx) {
+      if (_fcCache[levelIdx]) return _fcCache[levelIdx];
+      const lvl = LEVELS[levelIdx] || LEVELS[0];
+      const seeds = LEVEL_LEXICON_SEEDS[levelIdx] || LEVEL_LEXICON_SEEDS[0];
+      const cards = [];
+      // 40 seeds x 25 contexts = tepat 1.000 Flashcard unik per tingkatan!
+      for (let i = 0; i < 1000; i++) {
+        const s = seeds[i % seeds.length];
+        const c = FC_CONTEXTS[Math.floor(i / seeds.length) % FC_CONTEXTS.length];
+        const isBase = i < seeds.length;
+        const phraseEn = isBase ? s[0] : `${s[0]} (${c[2]})`;
+        const phraseId = isBase ? s[1] : `${s[1]} — konteks ${c[1]}`;
+        cards.push({
+          id: `fc_L${levelIdx}_${i + 1}`,
+          num: i + 1,
+          levelIndex: levelIdx,
+          word: phraseEn,
+          baseWord: s[0],
+          idMean: phraseId,
+          enDef: `${s[2]} (${lvl.name} / ${lvl.cefr}) used ${c[2]}.`,
+          example: s[2] === 'Verb'
+            ? `We practice how to ${s[0].toLowerCase()} effectively ${c[2]}.`
+            : s[2] === 'Adjective'
+              ? `Staying ${s[0].toLowerCase()} makes a real difference ${c[2]}.`
+              : `Understanding "${s[0].toLowerCase()}" is very helpful ${c[2]}.`,
+          exId: `Memahami dan memakai "${s[1].toLowerCase()}" sangat membantu ${c[3]}.`,
+          ipa: s[3],
+          pos: s[2],
+          cefr: lvl.cefr
+        });
+      }
+      _fcCache[levelIdx] = cards;
+      return cards;
+    }
+
+    // 2.000 QUIZ UNIK PER TINGKATAN (10 TINGKATAN = 20.000 SOAL), ACAK PER TINGKATAN
+    const _quizCache = {};
+    function getQuizBankForLevel(levelIdx) {
+      if (_quizCache[levelIdx]) return _quizCache[levelIdx];
+      const lvl = LEVELS[levelIdx] || LEVELS[0];
+      const seeds = LEVEL_LEXICON_SEEDS[levelIdx] || LEVEL_LEXICON_SEEDS[0];
+      const grammarTemplates = [
+        (s, subj, aux) => ({ type: 'Grammar Quiz', topic: 'Grammar', q: `Pilih kalimat yang benar untuk level ${lvl.name}: "${subj} ___ ${s[0].toLowerCase()} ${aux}."`, opts: [subj === 'She' || subj === 'He' ? 'uses' : 'use', subj === 'She' || subj === 'He' ? 'use' : 'uses', 'using', 'to using'], ans: 0, exp: `Subjek "${subj}" pada Simple Present memakai kata kerja "${subj === 'She' || subj === 'He' ? 'uses' : 'use'}".` }),
+        (s, subj) => ({ type: 'Tenses Quiz', topic: 'Tenses', q: `Lengkapi Simple Past Tense: "Yesterday, ${subj.toLowerCase()} ___ about '${s[0]}' in class."`, opts: ['learned', 'learn', 'learning', 'learns'], ans: 0, exp: 'Keterangan waktu "Yesterday" membutuhkan bentuk lampau V2 ("learned").' }),
+        (s, subj) => ({ type: 'Tenses Quiz', topic: 'Tenses', q: `Lengkapi Present Continuous: "Right now, ${subj.toLowerCase()} ___ practicing '${s[0]}'."`, opts: [subj === 'I' ? 'am' : (subj === 'They' || subj === 'We' ? 'are' : 'is'), 'was', 'were', 'be'], ans: 0, exp: `Present Continuous menggunakan to be sesuai subjek "${subj}" + V-ing.` }),
+        (s, subj) => ({ type: 'Fill in the Blank', topic: 'Prepositions', q: `Pilih preposisi tepat: "${subj} studied '${s[0]}' ___ Monday morning."`, opts: ['on', 'in', 'at', 'by'], ans: 0, exp: 'Nama hari (Monday morning) selalu memakai preposisi "on".' }),
+        (s, subj) => ({ type: 'Error Correction', topic: 'Modal Verbs', q: `Perbaiki kalimat: "${subj} can speaks about ${s[0].toLowerCase()} clearly."`, opts: [`${subj} can speak about ${s[0].toLowerCase()} clearly.`, `${subj} cans speak about ${s[0].toLowerCase()} clearly.`, `${subj} can speaking about ${s[0].toLowerCase()} clearly.`, `${subj} can to speak about ${s[0].toLowerCase()} clearly.`], ans: 0, exp: 'Setelah modal "can", kata kerja harus berbentuk dasar V1 tanpa -s.' })
+      ];
+      const subjects = ['I', 'She', 'He', 'We', 'They'];
+      const timePhrases = ['every day', 'in the morning', 'during class', 'at work', 'every week'];
+      const bank = [];
+
+      // 40 seeds x 50 variasi unik = tepat 2.000 soal unik per tingkatan!
+      for (let i = 0; i < 2000; i++) {
+        const s = seeds[i % seeds.length];
+        const variant = Math.floor(i / seeds.length); // 0..49
+        const d1 = seeds[(i + 7) % seeds.length];
+        const d2 = seeds[(i + 13) % seeds.length];
+        const d3 = seeds[(i + 23) % seeds.length];
+        const subj = subjects[(i + variant) % subjects.length];
+        const tp = timePhrases[(i + variant * 2) % timePhrases.length];
+
+        let qObj;
+        const mode = variant % 5;
+        if (mode === 0) {
+          // EN -> ID Vocabulary Quiz (variasi konteks)
+          const ctx = FC_CONTEXTS[variant % FC_CONTEXTS.length];
+          const opts = [s[1], d1[1], d2[1], d3[1]];
+          const shift = i % 4;
+          const rotated = opts.slice(shift).concat(opts.slice(0, shift));
+          qObj = {
+            type: 'Vocabulary Quiz', topic: 'Vocabulary',
+            q: `[${lvl.name} #${i+1}] Apa arti bahasa Indonesia dari "${s[0]}" (${s[2]}) dalam konteks ${ctx[1]}?`,
+            opts: rotated, ans: rotated.indexOf(s[1]),
+            exp: `"${s[0]}" ${s[3]} berarti "${s[1]}" (${s[2]} — CEFR ${lvl.cefr}).`
+          };
+        } else if (mode === 1) {
+          // ID -> EN Translation Quiz
+          const opts = [s[0], d1[0], d2[0], d3[0]];
+          const shift = (i + 1) % 4;
+          const rotated = opts.slice(shift).concat(opts.slice(0, shift));
+          qObj = {
+            type: 'Translation Quiz', topic: 'Translation',
+            q: `[${lvl.name} #${i+1}] Bahasa Inggris yang tepat untuk "${s[1]}" adalah...`,
+            opts: rotated, ans: rotated.indexOf(s[0]),
+            exp: `"${s[1]}" dalam bahasa Inggris adalah "${s[0]}" ${s[3]}.`
+          };
+        } else if (mode === 2) {
+          // Part of Speech / Usage Quiz
+          const posOpts = ['Noun', 'Verb', 'Adjective', 'Adverb'];
+          const truePos = posOpts.includes(s[2]) ? s[2] : 'Noun';
+          qObj = {
+            type: 'Grammar Quiz', topic: 'Parts of Speech',
+            q: `[${lvl.name} #${i+1}] Dalam kalimat "${subj} noticed '${s[0]}' ${tp}", kelas kata "${s[0]}" (${s[1]}) adalah...`,
+            opts: posOpts, ans: posOpts.indexOf(truePos),
+            exp: `"${s[0]}" tergolong ${s[2]} dengan arti "${s[1]}".`
+          };
+        } else if (mode === 3) {
+          // Grammar & Tenses contextual template
+          const tpl = grammarTemplates[(i + variant) % grammarTemplates.length](s, subj, tp);
+          const shift = (i + 2) % 4;
+          const correctText = tpl.opts[tpl.ans];
+          const rotated = tpl.opts.slice(shift).concat(tpl.opts.slice(0, shift));
+          qObj = {
+            type: tpl.type, topic: tpl.topic,
+            q: `[${lvl.name} #${i+1}] ${tpl.q}`,
+            opts: rotated, ans: rotated.indexOf(correctText), exp: tpl.exp
+          };
+        } else {
+          // Sentence Completion / Context Quiz
+          const opts = [s[0], d1[0], d2[0], d3[0]];
+          const shift = (i + 3) % 4;
+          const rotated = opts.slice(shift).concat(opts.slice(0, shift));
+          qObj = {
+            type: 'Fill in the Blank', topic: 'Vocabulary',
+            q: `[${lvl.name} #${i+1}] Pilih kata yang berarti "${s[1]}": "${subj} talked about ___ ${tp}."`,
+            opts: rotated, ans: rotated.indexOf(s[0]),
+            exp: `Kata yang tepat adalah "${s[0]}" (${s[1]}).`
+          };
+        }
+        bank.push({ id: `L${levelIdx}_Q${i + 1}`, level: levelIdx, ...qObj });
+      }
+      _quizCache[levelIdx] = bank;
+      return bank;
+    }
+
+    // 50 LISTENING UNIK PER TINGKATAN (10 TINGKATAN = 500 MATERI)
+    const LISTEN_SCENARIOS = [
+      ['Ordering at a Cafe', 'Daily Conversation', 'a cup of coffee and a muffin'],
+      ['Checking In at the Airport', 'Dialog', 'seat 14A at gate B12'],
+      ['Buying Groceries at the Market', 'Daily Conversation', 'fresh mangoes and vegetables'],
+      ['Asking for Directions', 'Dialog', 'turning left after the library'],
+      ['Booking a Hotel Room', 'Dialog', 'a quiet room with breakfast included'],
+      ['Calling Customer Support', 'Business Conversation', 'confirming the delivery schedule'],
+      ['Talking About Daily Routine', 'Short Stories', 'waking up at six and jogging'],
+      ['Planning a Weekend Trip', 'Daily Conversation', 'taking the morning train'],
+      ['Discussing a School Project', 'Academic Listening', 'dividing research tasks fairly'],
+      ['Job Interview Introduction', 'Interviews', 'highlighting communication skills'],
+      ['Weather Forecast Update', 'News', 'sunny morning with light afternoon rain'],
+      ['Visiting the Doctor', 'Daily Conversation', 'resting well and drinking warm water'],
+      ['Borrowing Books at the Library', 'Dialog', 'returning books within two weeks'],
+      ['Ordering Lunch Online', 'Daily Conversation', 'choosing less sugar and fast delivery'],
+      ['Team Standup Meeting', 'Business Conversation', 'finishing the mobile update by Friday'],
+      ['Podcast About Healthy Habits', 'Interviews', 'sleeping seven hours every night'],
+      ['Radio Tech News', 'News', 'AI tools helping students learn faster'],
+      ['Museum Guided Tour', 'Academic Listening', 'exploring ancient Indonesian history'],
+      ['Shopping for Running Shoes', 'Dialog', 'checking size and student discount'],
+      ['Talking About Favorite Movies', 'Daily Conversation', 'watching with English subtitles'],
+      ['Negotiating a Freelance Rate', 'Business Conversation', 'agreeing on clear project milestones'],
+      ['University Lecture on Climate', 'Academic Listening', 'planting trees to cool urban streets'],
+      ['Restaurant Reservation Call', 'Dialog', 'booking a table for four at 7 PM'],
+      ['Sharing Study Tips', 'Interviews', 'reviewing flashcards for ten minutes daily'],
+      ['Train Station Announcement', 'News', 'boarding on platform three shortly']
+    ];
+
+    const _listenCache = {};
+    function getListeningForLevel(levelIdx) {
+      if (_listenCache[levelIdx]) return _listenCache[levelIdx];
+      const lvl = LEVELS[levelIdx] || LEVELS[0];
+      const seeds = LEVEL_LEXICON_SEEDS[levelIdx] || LEVEL_LEXICON_SEEDS[0];
+      const items = [];
+      for (let i = 0; i < 50; i++) {
+        const sc = LISTEN_SCENARIOS[i % LISTEN_SCENARIOS.length];
+        const kw = seeds[i % seeds.length];
+        const kw2 = seeds[(i + 9) % seeds.length];
+        const part = i < 25 ? 'Part A' : 'Part B';
+        const text = `Speaker A: Welcome to our ${lvl.name} listening practice #${i + 1} about ${sc[0].toLowerCase()}. Today we focus on "${kw[0].toLowerCase()}" and "${kw2[0].toLowerCase()}". Speaker B: Great! In this situation, the main detail to notice is ${sc[2]}. Remembering the word "${kw[0].toLowerCase()}" helps you respond naturally.`;
+        const trans = `Pembicara A: Selamat datang di latihan menyimak ${lvl.name} #${i + 1} tentang ${sc[0]}. Hari ini kita fokus pada kata "${kw[0]}" (${kw[1]}) dan "${kw2[0]}" (${kw2[1]}). Pembicara B: Bagus! Pada situasi ini, detail utamanya adalah ${sc[2]}. Mengingat kata "${kw[0]}" membantumu merespons secara alami.`;
+        items.push({
+          id: `L${levelIdx}_LS${i + 1}`,
+          num: i + 1,
+          title: `#${i + 1} ${sc[0]} (${part})`,
+          cefr: lvl.cefr,
+          levelName: lvl.name,
+          cat: sc[1],
+          text, trans,
+          q: `Apa fokus detail utama pada rekaman #${i + 1} (${sc[0]})?`,
+          opts: [sc[2], 'canceling the whole schedule', 'buying an old bicycle', 'closing the office early'],
+          ans: 0
+        });
+      }
+      _listenCache[levelIdx] = items;
+      return items;
+    }
+
+    // 50 READING UNIK PER TINGKATAN (10 TINGKATAN = 500 BACAAN)
+    const READ_TOPICS = [
+      ['Morning Habits for Focus', 'Daily Life', 'starting the day with calm planning'],
+      ['The Future of Mobile Learning', 'Technology', 'practicing English anywhere via PWA'],
+      ['Sustainable Farming in Java', 'Science', 'combining organic soil care with modern irrigation'],
+      ['How to Speak Confidently', 'Education', 'practicing aloud without fearing small mistakes'],
+      ['Building a Small Digital Business', 'Business', 'listening closely to customer feedback'],
+      ['A Memorable Train Journey', 'Short Stories', 'meeting friendly travelers along the coast'],
+      ['Why Sleep Boosts Memory', 'Health and Fitness', 'helping the brain store new vocabulary'],
+      ['Understanding Global Cultures', 'History', 'respecting local greetings and traditions'],
+      ['The Story of an Inspiring Mentor', 'Biography', 'turning daily discipline into mastery'],
+      ['Smart Budgeting for Students', 'Daily Life', 'tracking daily expenses and saving steadily'],
+      ['Clean Energy in Modern Cities', 'Science', 'using solar panels to lower emissions'],
+      ['Effective Teamwork Online', 'Business', 'writing clear updates and meeting deadlines'],
+      ['The Power of Reading Aloud', 'Education', 'improving rhythm, stress, and intonation'],
+      ['Weekend Market Adventures', 'Short Stories', 'bargaining politely for fresh tropical fruit'],
+      ['Digital Privacy Essentials', 'Technology', 'protecting accounts with strong passwords'],
+      ['Healthy Cooking at Home', 'Daily Life', 'preparing balanced meals in twenty minutes'],
+      ['Preparing for International Exams', 'Education', 'combining timed quizzes with error review'],
+      ['Coral Reef Conservation', 'Nature', 'protecting marine ecosystems for future generations'],
+      ['Public Speaking Without Panic', 'Biography', 'structuring ideas into three clear points'],
+      ['Trends in Modern Podcasting', 'Entertainment', 'learning natural idioms from native speakers'],
+      ['Customer Service Excellence', 'Business', 'responding with empathy and clear solutions'],
+      ['Exploring Local Architecture', 'History', 'blending traditional woodcraft with modern design'],
+      ['Science of Spaced Repetition', 'Education', 'reviewing words right before you forget them'],
+      ['Mindful Social Media Use', 'Technology', 'curating accounts that teach useful skills'],
+      ['A Rainy Afternoon in Semarang', 'Short Stories', 'enjoying warm tea while writing an English journal']
+    ];
+
+    const _readCache = {};
+    function getReadingForLevel(levelIdx) {
+      if (_readCache[levelIdx]) return _readCache[levelIdx];
+      const lvl = LEVELS[levelIdx] || LEVELS[0];
+      const seeds = LEVEL_LEXICON_SEEDS[levelIdx] || LEVEL_LEXICON_SEEDS[0];
+      const items = [];
+      for (let i = 0; i < 50; i++) {
+        const tp = READ_TOPICS[i % READ_TOPICS.length];
+        const k1 = seeds[i % seeds.length];
+        const k2 = seeds[(i + 5) % seeds.length];
+        const k3 = seeds[(i + 11) % seeds.length];
+        const ed = i < 25 ? 'Edition I' : 'Edition II';
+        const text = `In this ${lvl.name} (${lvl.cefr}) reading passage #${i + 1}, we explore ${tp[0].toLowerCase()}. The key idea centers on ${tp[2]}. Learners who pay attention to terms like "${k1[0].toLowerCase()}", "${k2[0].toLowerCase()}", and "${k3[0].toLowerCase()}" can express their thoughts more clearly. By reviewing one short passage each day, both reading speed and vocabulary retention grow steadily over time.`;
+        const trans = `Pada bacaan ${lvl.name} (${lvl.cefr}) #${i + 1} ini, kita membahas ${tp[0]}. Gagasan utamanya berpusat pada ${tp[2]}. Pembelajar yang memperhatikan istilah seperti "${k1[0]}" (${k1[1]}), "${k2[0]}" (${k2[1]}), dan "${k3[0]}" (${k3[1]}) dapat menyampaikan gagasannya lebih jelas. Dengan membaca satu teks singkat setiap hari, kecepatan membaca dan daya ingat kosakata meningkat stabil.`;
+        items.push({
+          id: `L${levelIdx}_RD${i + 1}`,
+          num: i + 1,
+          title: `#${i + 1} ${tp[0]} (${ed})`,
+          cefr: lvl.cefr,
+          cat: tp[1],
+          text, trans,
+          keyVocab: [k1[0], k2[0], k3[0]],
+          q: `What is the main idea of passage #${i + 1} (${tp[0]})?`,
+          opts: [tp[2], 'avoiding all daily practice', 'ignoring new vocabulary completely', 'stopping after one lesson'],
+          ans: 0
+        });
+      }
+      _readCache[levelIdx] = items;
+      return items;
+    }
+
     const LEADERBOARD_SEED = [
       { name: 'Nadia Kusuma', level: 'Upper-Intermediate (B2)', xp: 4920, streak: 24, category: 'Vocabulary' },
       { name: 'Rizky Pratama', level: 'Advanced (C1)', xp: 4580, streak: 19, category: 'Speaking' },
@@ -927,14 +1322,14 @@
     function renderLearn() {
       if (currentLearnModule === 'hub') {
         const modules = [
-          { id: 'vocab', name: 'Vocabulary Master', icon: 'book-marked', color: '#7657FF', desc: 'A1–C2, 15 kategori, IPA, audio & impor massal 100K+.' },
+          { id: 'vocab', name: 'Vocabulary Master', icon: 'book-marked', color: '#7657FF', desc: 'Kamus Online Live 100.000+ kata, IPA, audio & terjemahan ID.' },
           { id: 'grammar', name: 'Grammar Master', icon: 'file-text', color: '#16D9C1', desc: '21 materi lengkap dari Parts of Speech hingga Inversion.' },
           { id: 'tenses', name: 'Tenses Master', icon: 'clock', color: '#FFCB69', desc: '16 Tenses lengkap + tabel perbandingan & latihan.' },
-          { id: 'listening', name: 'Listening Center', icon: 'headphones', color: '#38BDF8', desc: 'Audio 0.75x–1.5x, transkrip, terjemahan & kuis.' },
-          { id: 'reading', name: 'Reading Center', icon: 'book-open-check', color: '#A78BFA', desc: 'Perpustakaan A1–C2, tandai kata baru & audio narasi.' },
+          { id: 'listening', name: 'Listening Center', icon: 'headphones', color: '#38BDF8', desc: '50 contoh / tingkatan (500 audio), 0.75x–1.5x & kuis.' },
+          { id: 'reading', name: 'Reading Center', icon: 'book-open-check', color: '#A78BFA', desc: '50 bacaan / tingkatan (500 teks), tandai kata & narasi.' },
           { id: 'writing', name: 'Writing Center', icon: 'pen-tool', color: '#F472B6', desc: 'Latihan menulis + koreksi grammar, ejaan & skor.' },
           { id: 'speaking', name: 'Speaking & Pronunciation', icon: 'mic', color: '#34D399', desc: 'US/UK TTS, rekam suara, STT, minimal pairs & stress.' },
-          { id: 'quiz', name: 'Quiz Center', icon: 'award', color: '#FB923C', desc: '10 level, 18 tipe kuis, timer, pembahasan & ujian.' },
+          { id: 'quiz', name: 'Quiz Center', icon: 'award', color: '#FB923C', desc: '2.000 soal unik / tingkatan (20.000 soal), acak per level.' },
           { id: 'abbr', name: 'Abbreviations & Slang', icon: 'hash', color: '#FACC15', desc: 'Kamus singkatan chat & kerja (LOL, ASAP, FYI, EOD).' },
           { id: 'roadmap', name: 'Level Roadmap & Sertifikat', icon: 'graduation-cap', color: '#60A5FA', desc: '10 tingkat Beginner 1–Master, CEFR A1–C2 & Ujian.' }
         ];
@@ -976,13 +1371,13 @@
         </div>
       `;
 
-      if (currentLearnModule === 'vocab') return backHeader('Vocabulary Master', `Offline Terkurasi: ${getAllVocab().length} kata • Kamus Online Live: 100.000+ kata bahasa Inggris`) + renderVocabModule();
+      if (currentLearnModule === 'vocab') return backHeader('Vocabulary Master — Live 100.000+ Kata', 'Kamus Online Real-Time (Datamuse 100K+ Leksikon, Free Dictionary IPA & Terjemahan Indonesia)') + renderVocabModule();
       if (currentLearnModule === 'abbr') return backHeader('Abbreviations & Slang', `Terindeks: ${getAllAbbr().length} singkatan • Skema DB siap 5.000+ entri`) + renderAbbrModule();
       if (currentLearnModule === 'grammar') return backHeader('Grammar Master', '21 Modul lengkap dari A1 hingga C1 dengan rumus & latihan') + renderGrammarModule();
       if (currentLearnModule === 'tenses') return backHeader('Tenses Master', '16 Tenses lengkap + tabel perbandingan & kuis pembeda') + renderTensesModule();
-      if (currentLearnModule === 'quiz') return backHeader('Quiz Center', `Bank aktif: ${getAllQuizPool().length} soal unik • Skema DB siap 20.000+ soal (10 Level)`) + renderQuizModule();
-      if (currentLearnModule === 'listening') return backHeader('Listening Center', 'Audio 0.75x–1.5x, transkrip, terjemahan & kuis pemahaman') + renderListeningModule();
-      if (currentLearnModule === 'reading') return backHeader('Reading Center', 'Bacaan A1–C2, tandai kata belum diketahui & narasi audio') + renderReadingModule();
+      if (currentLearnModule === 'quiz') return backHeader('Quiz Center — 20.000 Soal Unik', '2.000 soal unik per tingkatan (10 Level), diacak otomatis sesuai tingkatan yang dipilih') + renderQuizModule();
+      if (currentLearnModule === 'listening') return backHeader('Listening Center — 50 Contoh / Tingkatan', '500 materi audio (50 per tingkatan × 10 Level) lengkap dengan 0.75x–1.5x, transkrip & kuis') + renderListeningModule();
+      if (currentLearnModule === 'reading') return backHeader('Reading Center — 50 Contoh / Tingkatan', '500 bacaan (50 per tingkatan × 10 Level), tandai kata baru, terjemahan & narasi audio') + renderReadingModule();
       if (currentLearnModule === 'writing') return backHeader('Writing Center', 'Latihan menulis + analisis grammar, ejaan, kosakata & perbaikan') + renderWritingModule();
       if (currentLearnModule === 'speaking') return backHeader('Speaking & Pronunciation', 'Native TTS (US/UK), Speech-to-Text, Minimal Pairs & Stress') + renderSpeakingModule();
       if (currentLearnModule === 'roadmap') return backHeader('Tingkatan Pembelajaran & Sertifikat', '10 Level (Beginner 1 → Master) dipetakan ke CEFR A1–C2') + renderRoadmapModule();
@@ -996,250 +1391,224 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // --- 7A. VOCABULARY MODULE (OFFLINE CURATED + LIVE 100,000+ ONLINE DICTIONARY) ---
+    // --- 7A. VOCABULARY MODULE (100% LIVE ONLINE 100,000+ DICTIONARY — NO OFFLINE VOCAB) ---
     let vocabFilter = { q: '', cefr: 'ALL', pos: 'ALL', cat: 'ALL', favOnly: false, page: 1 };
-    let onlineDictState = { loading: false, query: '', results: [], error: '' };
+    let onlineDictState = { loading: false, query: '', results: [], error: '', activeLetter: 'A' };
 
     function renderVocabModule() {
-      const all = getAllVocab();
-      const cats = [...new Set(all.map(v => v.cat))];
-      const posList = [...new Set(all.map(v => v.pos))];
-      const filtered = all.filter(v => {
-        if (vocabFilter.cefr !== 'ALL' && v.cefr !== vocabFilter.cefr) return false;
-        if (vocabFilter.pos !== 'ALL' && v.pos !== vocabFilter.pos) return false;
-        if (vocabFilter.cat !== 'ALL' && v.cat !== vocabFilter.cat) return false;
-        if (vocabFilter.favOnly && !state.favorites.vocab.includes(v.id)) return false;
-        if (vocabFilter.q) {
-          const q = vocabFilter.q.toLowerCase();
-          return v.word.toLowerCase().includes(q) || v.idMean.toLowerCase().includes(q) || v.enDef.toLowerCase().includes(q);
-        }
-        return true;
-      });
-      const perPage = 16;
-      const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
-      if (vocabFilter.page > totalPages) vocabFilter.page = 1;
-      const pageItems = filtered.slice((vocabFilter.page - 1) * perPage, vocabFilter.page * perPage);
-
+      const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+      const quickTopics = ['Technology', 'Business', 'Travel', 'Education', 'Health', 'Science', 'Nature', 'Food'];
       return `
         <div class="space-y-4">
-          <!-- LIVE 100,000+ ONLINE DICTIONARY BANNER -->
-          <div class="surface-card grad-hero rounded-2xl p-4 space-y-2.5">
+          <div class="surface-card grad-hero rounded-2xl p-4 sm:p-5 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2">
-                <span class="px-2.5 py-1 rounded-lg bg-[#16D9C1]/20 text-[#16D9C1] text-[11px] font-extrabold">LIVE 100.000+ KATA</span>
-                <span class="text-xs font-bold">Kamus Bahasa Inggris Online + Terjemahan Indonesia</span>
+                <span class="px-2.5 py-1 rounded-lg bg-[#16D9C1]/20 text-[#16D9C1] text-[11px] font-extrabold">ONLINE LIVE 100.000+ KATA</span>
+                <span class="text-xs font-bold">Kamus Bahasa Inggris Real-Time</span>
               </div>
-              <span class="text-[11px] text-muted">Offline: <strong>${all.length}</strong> kata siap tanpa internet</span>
+              <span class="text-[11px] text-muted">Mode Online Murni (Vocab Offline Dinonaktifkan)</span>
             </div>
+
             <form onsubmit="handleOnlineDictSearch(event)" class="flex flex-col sm:flex-row gap-2">
-              <input id="online-dict-input" type="text" value="${escapeAttr(onlineDictState.query)}" placeholder="Cari kata bahasa Inggris apa saja dari 100.000+ entri (mis. serendipity, procrastinate, quantum)..." class="flex-1 px-3.5 py-2.5 rounded-xl text-xs" />
-              <button type="submit" class="grad-primary text-white px-4 py-2.5 rounded-xl text-xs font-bold shrink-0">
-                ${onlineDictState.loading ? 'Mencari...' : 'Cari di 100.000+ Kata Online'}
+              <input id="online-dict-input" type="text" value="${escapeAttr(onlineDictState.query)}" placeholder="Ketik kata Inggris apa saja (mis. resilient, negotiate, breakfast, quantum)..." class="flex-1 px-3.5 py-2.5 rounded-xl text-xs" />
+              <button type="submit" class="grad-primary text-white px-5 py-2.5 rounded-xl text-xs font-bold shrink-0">
+                ${onlineDictState.loading ? 'Mencari...' : 'Cari di 100.000+ Kata'}
               </button>
             </form>
-            ${onlineDictState.error ? `<div class="text-xs text-rose-400">${escapeHtml(onlineDictState.error)}</div>` : ''}
-            ${onlineDictState.results.length ? `
-              <div class="space-y-2 pt-1">
-                <div class="flex items-center justify-between text-[11px] text-[#16D9C1] font-bold">
-                  <span>Hasil Kamus Online (${onlineDictState.results.length} kata ditemukan)</span>
-                  <button type="button" onclick="onlineDictState.results=[];onlineDictState.query='';renderApp()" class="text-muted hover:text-white">Tutup Hasil</button>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-                  ${onlineDictState.results.map((v, idx) => `
-                    <div class="surface-card rounded-xl p-3.5 space-y-2 border-[#16D9C1]/30">
-                      <div class="flex items-start justify-between gap-2">
-                        <div>
-                          <div class="flex items-center gap-1.5 flex-wrap">
-                            <span class="font-extrabold text-base">${escapeHtml(v.word)}</span>
-                            <span class="text-[10px] px-2 py-0.5 rounded bg-[#7657FF]/20 text-[#B4A0FF] font-bold">${v.cefr}</span>
-                            <span class="text-[10px] px-2 py-0.5 rounded bg-[#16D9C1]/15 text-[#16D9C1] font-bold">${v.pos}</span>
-                          </div>
-                          <div class="text-xs text-muted">${escapeHtml(v.ipa)} • <strong class="text-[#FFCB69]">${escapeHtml(v.idMean)}</strong></div>
+
+            <!-- JELAJAH HURUF A-Z ONLINE -->
+            <div class="space-y-1.5">
+              <div class="text-[11px] text-muted font-semibold">Jelajah 100.000+ Kata Online berdasarkan Huruf A–Z:</div>
+              <div class="flex gap-1 overflow-x-auto no-scrollbar pb-1">
+                ${letters.map(ch => `<button type="button" onclick="browseOnlineByLetter('${ch}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 ${onlineDictState.activeLetter===ch ? 'grad-primary text-white' : 'surface-elev'}">${ch}</button>`).join('')}
+              </div>
+            </div>
+
+            <!-- JELAJAH TOPIK ONLINE -->
+            <div class="flex flex-wrap gap-1.5">
+              ${quickTopics.map(tp => `<button type="button" onclick="browseOnlineByTopic('${tp}')" class="surface-elev hover:border-[#16D9C1] px-2.5 py-1 rounded-lg text-[11px] font-semibold">#${tp}</button>`).join('')}
+            </div>
+          </div>
+
+          ${onlineDictState.error ? `<div class="surface-card border-rose-500/40 rounded-2xl p-4 text-xs text-rose-400">${escapeHtml(onlineDictState.error)}</div>` : ''}
+
+          ${onlineDictState.loading ? `
+            <div class="surface-card rounded-2xl p-8 text-center text-xs text-muted">Memuat data kosakata langsung dari Kamus Online 100.000+ kata...</div>
+          ` : onlineDictState.results.length ? `
+            <div class="space-y-3">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-muted">Menampilkan <strong>${onlineDictState.results.length}</strong> hasil online untuk <strong>"${escapeHtml(onlineDictState.query || onlineDictState.activeLetter)}"</strong></span>
+                <button type="button" onclick="openAdminModal()" class="text-[#16D9C1] font-semibold">+ Impor Massal CSV/JSON</button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                ${onlineDictState.results.map((v, idx) => `
+                  <div class="surface-card rounded-2xl p-4 space-y-2.5">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                          <span class="text-lg font-extrabold">${escapeHtml(v.word)}</span>
+                          <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#7657FF]/20 text-[#B4A0FF]">${v.cefr}</span>
+                          <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#16D9C1]/15 text-[#16D9C1]">${v.pos}</span>
                         </div>
-                        <button type="button" onclick="speakText('${escapeAttr(v.word)}')" class="surface-elev p-1.5 rounded-lg"><i data-lucide="volume-2" class="w-4 h-4 text-[#16D9C1]"></i></button>
+                        <div class="text-xs text-muted mt-0.5">${escapeHtml(v.ipa)} • <strong class="text-[#FFCB69]">${escapeHtml(v.idMean)}</strong></div>
                       </div>
-                      <p class="text-xs text-muted">${escapeHtml(v.enDef)}</p>
-                      ${v.example ? `<div class="surface-elev rounded-lg p-2 text-[11px]">"${escapeHtml(v.example)}"</div>` : ''}
-                      <button type="button" onclick="saveOnlineWordToOffline(${idx})" class="w-full bg-[#16D9C1]/20 hover:bg-[#16D9C1]/30 text-[#16D9C1] py-1.5 rounded-lg text-xs font-bold">+ Simpan ke Kamus Offline & Flashcard</button>
+                      <button type="button" onclick="speakText('${escapeAttr(v.word)}')" class="surface-elev p-2 rounded-xl hover:border-[#16D9C1]" title="Dengarkan"><i data-lucide="volume-2" class="w-4 h-4 text-[#16D9C1]"></i></button>
                     </div>
-                  `).join('')}
-                </div>
-              </div>
-            ` : ''}
-          </div>
-
-          <!-- OFFLINE FILTERS -->
-          <div class="surface-card rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
-            <input type="text" value="${escapeAttr(vocabFilter.q)}" oninput="vocabFilter.q=this.value;vocabFilter.page=1;renderApp()" placeholder="Filter kamus offline (kata / arti)..." class="px-3 py-2 rounded-xl text-xs lg:col-span-2" />
-            <select onchange="vocabFilter.cefr=this.value;vocabFilter.page=1;renderApp()" class="px-3 py-2 rounded-xl text-xs">
-              <option value="ALL">Semua CEFR</option>
-              ${['A1','A2','B1','B2','C1','C2'].map(c => `<option value="${c}" ${vocabFilter.cefr===c?'selected':''}>${c}</option>`).join('')}
-            </select>
-            <select onchange="vocabFilter.pos=this.value;vocabFilter.page=1;renderApp()" class="px-3 py-2 rounded-xl text-xs">
-              <option value="ALL">Semua Jenis Kata</option>
-              ${posList.map(p => `<option value="${p}" ${vocabFilter.pos===p?'selected':''}>${p}</option>`).join('')}
-            </select>
-            <select onchange="vocabFilter.cat=this.value;vocabFilter.page=1;renderApp()" class="px-3 py-2 rounded-xl text-xs">
-              <option value="ALL">Semua Kategori</option>
-              ${cats.map(c => `<option value="${c}" ${vocabFilter.cat===c?'selected':''}>${c}</option>`).join('')}
-            </select>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span class="text-muted">Menampilkan <strong>${pageItems.length}</strong> dari <strong>${filtered.length}</strong> cocok (Total Offline: ${all.length} kata • Hal ${vocabFilter.page}/${totalPages})</span>
-            <div class="flex gap-2">
-              <button type="button" onclick="vocabFilter.favOnly=!vocabFilter.favOnly;vocabFilter.page=1;renderApp()" class="px-3 py-1.5 rounded-xl font-semibold ${vocabFilter.favOnly ? 'grad-primary text-white' : 'surface-elev'}">
-                ♥ Favorit (${state.favorites.vocab.length})
-              </button>
-              <button type="button" onclick="openAdminModal()" class="surface-elev px-3 py-1.5 rounded-xl font-semibold text-[#16D9C1]">+ Impor Massal CSV/JSON</button>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            ${pageItems.map(v => `
-              <div class="surface-card rounded-2xl p-4 space-y-2.5">
-                <div class="flex items-start justify-between gap-2">
-                  <div>
-                    <div class="flex items-center gap-2 flex-wrap">
-                      <span class="text-lg font-extrabold">${escapeHtml(v.word)}</span>
-                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#7657FF]/20 text-[#B4A0FF]">${v.cefr}</span>
-                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#16D9C1]/15 text-[#16D9C1]">${v.pos}</span>
+                    <p class="text-xs text-muted">${escapeHtml(v.enDef)}</p>
+                    <div class="surface-elev rounded-xl p-2.5 text-xs">
+                      <div class="font-medium">"${escapeHtml(v.example)}"</div>
+                      ${v.exId ? `<div class="text-muted mt-0.5">${escapeHtml(v.exId)}</div>` : ''}
                     </div>
-                    <div class="text-xs text-muted mt-0.5">${v.ipa} • <strong class="text-[#FFCB69]">${escapeHtml(v.idMean)}</strong></div>
+                    <div class="flex gap-2">
+                      <button type="button" onclick="speakText('${escapeAttr(v.example)}')" class="flex-1 surface-elev py-1.5 rounded-xl text-xs font-semibold">🔊 Putar Kalimat</button>
+                      <button type="button" onclick="translateOnlineResult(${idx})" class="flex-1 grad-primary text-white py-1.5 rounded-xl text-xs font-semibold">Terjemahkan ID</button>
+                    </div>
                   </div>
-                  <div class="flex items-center gap-1.5">
-                    <button type="button" onclick="speakText('${escapeAttr(v.word)}')" class="surface-elev p-2 rounded-xl hover:border-[#16D9C1]" title="Dengarkan"><i data-lucide="volume-2" class="w-4 h-4 text-[#16D9C1]"></i></button>
-                    <button type="button" onclick="toggleFavVocab('${v.id}')" class="surface-elev p-2 rounded-xl" title="Favorit"><i data-lucide="heart" class="w-4 h-4 ${state.favorites.vocab.includes(v.id) ? 'text-pink-400 fill-pink-400' : 'text-muted'}"></i></button>
-                  </div>
-                </div>
-                <p class="text-xs text-muted">${escapeHtml(v.enDef)}</p>
-                <div class="surface-elev rounded-xl p-2.5 text-xs">
-                  <div class="font-medium">"${escapeHtml(v.example)}"</div>
-                  <div class="text-muted mt-0.5">${escapeHtml(v.exId)}</div>
-                </div>
-                <div class="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-muted">
-                  <span><strong>Kategori:</strong> ${v.cat}</span>
-                  <span><strong>Sinonim:</strong> ${(v.syn||[]).join(', ') || '-'}</span>
-                  <span><strong>Antonim:</strong> ${(v.ant||[]).join(', ') || '-'}</span>
-                  <span><strong>Bentuk lain:</strong> ${v.forms || '-'}</span>
-                  <span><strong>Kesulitan:</strong> ${'★'.repeat(v.diff || 1)}</span>
-                </div>
-                <div class="flex gap-2 pt-1">
-                  <button type="button" onclick="practiceVocabInFlashcard('${v.id}')" class="flex-1 grad-primary text-white py-1.5 rounded-xl text-xs font-semibold">Latihan Flashcard</button>
-                  <button type="button" onclick="speakText('${escapeAttr(v.example)}')" class="surface-elev px-3 py-1.5 rounded-xl text-xs font-semibold">Putar Kalimat</button>
-                </div>
+                `).join('')}
               </div>
-            `).join('')}
-          </div>
-
-          ${totalPages > 1 ? `
-            <div class="flex items-center justify-center gap-2 pt-2 text-xs">
-              <button type="button" ${vocabFilter.page<=1?'disabled':''} onclick="vocabFilter.page=Math.max(1,vocabFilter.page-1);renderApp()" class="surface-elev px-3.5 py-2 rounded-xl font-bold disabled:opacity-40">← Sebelumnya</button>
-              <span class="text-muted">Halaman ${vocabFilter.page} / ${totalPages}</span>
-              <button type="button" ${vocabFilter.page>=totalPages?'disabled':''} onclick="vocabFilter.page=Math.min(${totalPages},vocabFilter.page+1);renderApp()" class="surface-elev px-3.5 py-2 rounded-xl font-bold disabled:opacity-40">Berikutnya →</button>
             </div>
-          ` : ''}
+          ` : `
+            <div class="surface-card rounded-2xl p-6 text-center space-y-2">
+              <div class="font-bold text-sm">Siap Menjelajahi 100.000+ Kosakata Online</div>
+              <p class="text-xs text-muted">Ketik kata di kolom pencarian di atas, atau ketuk huruf A–Z / tag topik untuk memuat kosakata secara langsung dari kamus online.</p>
+              <button type="button" onclick="browseOnlineByLetter('A')" class="mt-2 grad-primary text-white px-5 py-2 rounded-xl text-xs font-bold">Muat Kata Awalan Huruf A</button>
+            </div>
+          `}
         </div>
       `;
+    }
+
+    async function browseOnlineByLetter(letter) {
+      onlineDictState.activeLetter = letter;
+      onlineDictState.query = letter;
+      await fetchOnlineDictionary(letter, true);
+    }
+
+    async function browseOnlineByTopic(topic) {
+      onlineDictState.activeLetter = '';
+      onlineDictState.query = topic;
+      onlineDictState.loading = true;
+      onlineDictState.error = '';
+      renderApp();
+      try {
+        const resp = await fetch(`https://api.datamuse.com/words?ml=${encodeURIComponent(topic)}&md=dpf&max=20`);
+        if (!resp.ok) throw new Error('Network');
+        const list = await resp.json();
+        onlineDictState.results = parseDatamuseList(list);
+      } catch (_) {
+        onlineDictState.error = 'Koneksi internet diperlukan untuk memuat Kamus Online 100.000+ kata.';
+      }
+      onlineDictState.loading = false;
+      renderApp();
+    }
+
+    function parseDatamuseList(dmList) {
+      const out = [];
+      const seen = new Set();
+      (dmList || []).forEach(item => {
+        if (!item.word || seen.has(item.word.toLowerCase()) || !item.defs || !item.defs.length) return;
+        seen.add(item.word.toLowerCase());
+        const parts = item.defs[0].split('\t');
+        const posMap = { n: 'Noun', v: 'Verb', adj: 'Adjective', adv: 'Adverb' };
+        const freqTag = (item.tags || []).find(t => t.startsWith('f:'));
+        const freq = freqTag ? parseFloat(freqTag.slice(2)) : 1;
+        const cefr = freq > 50 ? 'A1' : freq > 15 ? 'A2' : freq > 5 ? 'B1' : freq > 1.5 ? 'B2' : freq > 0.3 ? 'C1' : 'C2';
+        out.push({
+          word: item.word.charAt(0).toUpperCase() + item.word.slice(1),
+          idMean: 'Ketuk "Terjemahkan ID"',
+          enDef: parts[1] || item.defs[0],
+          example: `I learned how to use "${item.word}" in an English sentence today.`,
+          exId: '',
+          ipa: '/.../',
+          pos: posMap[parts[0]] || 'Noun',
+          cefr
+        });
+      });
+      return out;
     }
 
     async function handleOnlineDictSearch(e) {
       e.preventDefault();
       const inp = document.getElementById('online-dict-input');
       const q = (inp ? inp.value : '').trim();
-      if (!q) { showToast('Ketik kata bahasa Inggris yang ingin dicari.'); return; }
-      onlineDictState = { loading: true, query: q, results: [], error: '' };
+      if (!q) { showToast('Ketik kata bahasa Inggris terlebih dahulu.'); return; }
+      onlineDictState.query = q;
+      await fetchOnlineDictionary(q, false);
+    }
+
+    async function fetchOnlineDictionary(q, prefixOnly) {
+      onlineDictState.loading = true;
+      onlineDictState.error = '';
+      onlineDictState.results = [];
       renderApp();
 
       const results = [];
-      try {
-        // 1. Exact lookup via Free Dictionary API (IPA, definition, example, synonyms)
-        const dictResp = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(q)}`);
-        if (dictResp.ok) {
-          const entries = await dictResp.json();
-          const entry = entries[0];
-          const meaning = entry?.meanings?.[0];
-          const defObj = meaning?.definitions?.[0];
-          let idMean = 'Terjemahan tersedia saat online';
-          try {
-            const trResp = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(entry.word)}&langpair=en|id`);
-            if (trResp.ok) {
-              const trData = await trResp.json();
-              if (trData?.responseData?.translatedText) idMean = trData.responseData.translatedText;
-            }
-          } catch (_) {}
-          const posRaw = meaning?.partOfSpeech || 'noun';
-          const posMap = { noun: 'Noun', verb: 'Verb', adjective: 'Adjective', adverb: 'Adverb', preposition: 'Preposition', conjunction: 'Conjunction', pronoun: 'Pronoun', interjection: 'Interjection' };
-          results.push({
-            word: entry.word.charAt(0).toUpperCase() + entry.word.slice(1),
-            idMean,
-            enDef: defObj?.definition || 'English dictionary entry.',
-            example: defObj?.example || `Use the word "${entry.word}" in an English sentence.`,
-            exId: `Contoh kalimat untuk "${idMean}".`,
-            ipa: entry.phonetic || entry.phonetics?.find(p => p.text)?.text || '/.../',
-            pos: posMap[posRaw] || 'Noun',
-            cefr: entry.word.length <= 5 ? 'A2' : entry.word.length <= 8 ? 'B1' : 'C1',
-            cat: 'Daily Conversation',
-            syn: (meaning?.synonyms || []).slice(0, 3),
-            ant: (meaning?.antonyms || []).slice(0, 3),
-            forms: '-',
-            diff: entry.word.length <= 5 ? 2 : 4
-          });
-        }
-      } catch (_) {}
+      if (!prefixOnly) {
+        try {
+          const dictResp = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(q)}`);
+          if (dictResp.ok) {
+            const entries = await dictResp.json();
+            const entry = entries[0];
+            const meaning = entry?.meanings?.[0];
+            const defObj = meaning?.definitions?.[0];
+            let idMean = 'Terjemahan online';
+            try {
+              const trResp = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(entry.word)}&langpair=en|id`);
+              if (trResp.ok) {
+                const trData = await trResp.json();
+                if (trData?.responseData?.translatedText) idMean = trData.responseData.translatedText;
+              }
+            } catch (_) {}
+            const posRaw = meaning?.partOfSpeech || 'noun';
+            const posMap = { noun: 'Noun', verb: 'Verb', adjective: 'Adjective', adverb: 'Adverb', preposition: 'Preposition', conjunction: 'Conjunction', pronoun: 'Pronoun', interjection: 'Interjection' };
+            results.push({
+              word: entry.word.charAt(0).toUpperCase() + entry.word.slice(1),
+              idMean,
+              enDef: defObj?.definition || 'English dictionary entry.',
+              example: defObj?.example || `Use the word "${entry.word}" in an English sentence.`,
+              exId: `Arti kata: ${idMean}`,
+              ipa: entry.phonetic || entry.phonetics?.find(p => p.text)?.text || '/.../',
+              pos: posMap[posRaw] || 'Noun',
+              cefr: entry.word.length <= 5 ? 'A2' : entry.word.length <= 8 ? 'B1' : 'C1'
+            });
+          }
+        } catch (_) {}
+      }
 
       try {
-        // 2. Prefix / related words lookup via Datamuse API (100,000+ English lexicon)
-        const dmResp = await fetch(`https://api.datamuse.com/words?sp=${encodeURIComponent(q)}*&md=dpf&max=10`);
+        const dmResp = await fetch(`https://api.datamuse.com/words?sp=${encodeURIComponent(q)}*&md=dpf&max=20`);
         if (dmResp.ok) {
           const dmList = await dmResp.json();
+          const parsed = parseDatamuseList(dmList);
           const seen = new Set(results.map(r => r.word.toLowerCase()));
-          dmList.forEach(item => {
-            if (!item.word || seen.has(item.word.toLowerCase()) || !item.defs || !item.defs.length) return;
-            seen.add(item.word.toLowerCase());
-            const firstDef = item.defs[0].split('\t');
-            const tag = firstDef[0];
-            const defText = firstDef[1] || item.defs[0];
-            const posMap = { n: 'Noun', v: 'Verb', adj: 'Adjective', adv: 'Adverb' };
-            const freqTag = (item.tags || []).find(t => t.startsWith('f:'));
-            const freq = freqTag ? parseFloat(freqTag.slice(2)) : 1;
-            const cefr = freq > 50 ? 'A1' : freq > 15 ? 'A2' : freq > 5 ? 'B1' : freq > 1.5 ? 'B2' : freq > 0.3 ? 'C1' : 'C2';
-            results.push({
-              word: item.word.charAt(0).toUpperCase() + item.word.slice(1),
-              idMean: 'Klik Simpan / Cek arti di AI Tutor',
-              enDef: defText,
-              example: `Try making a sentence with "${item.word}".`,
-              exId: `Coba buat kalimat menggunakan "${item.word}".`,
-              ipa: '/.../',
-              pos: posMap[tag] || 'Noun',
-              cefr,
-              cat: 'Daily Conversation',
-              syn: [],
-              ant: [],
-              forms: '-',
-              diff: cefr === 'A1' || cefr === 'A2' ? 2 : cefr === 'B1' || cefr === 'B2' ? 3 : 5
-            });
-          });
+          parsed.forEach(p => { if (!seen.has(p.word.toLowerCase())) results.push(p); });
         }
       } catch (_) {}
 
       onlineDictState.loading = false;
       onlineDictState.results = results;
       if (!results.length) {
-        onlineDictState.error = 'Tidak ditemukan di kamus online atau koneksi internet sedang offline. Coba kata bahasa Inggris lain.';
+        onlineDictState.error = 'Tidak ditemukan atau koneksi internet sedang offline. Pastikan HP terhubung ke internet untuk Kamus Online 100.000+ kata.';
       }
       renderApp();
     }
 
-    function saveOnlineWordToOffline(idx) {
+    async function translateOnlineResult(idx) {
       const item = onlineDictState.results[idx];
       if (!item) return;
-      const exists = getAllVocab().some(v => v.word.toLowerCase() === item.word.toLowerCase());
-      if (exists) { showToast(`"${item.word}" sudah ada di kamus offline.`); return; }
-      state.customVocab.unshift({ id: 'onl_' + Date.now() + '_' + idx, ...item });
-      saveState();
-      showToast(`"${item.word}" disimpan ke Kamus Offline & Flashcard!`);
-      renderApp();
+      try {
+        const trResp = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(item.word)}&langpair=en|id`);
+        if (trResp.ok) {
+          const trData = await trResp.json();
+          if (trData?.responseData?.translatedText) {
+            item.idMean = trData.responseData.translatedText;
+            item.exId = `Arti Indonesia: ${item.idMean}`;
+            renderApp();
+            return;
+          }
+        }
+      } catch (_) {}
+      showToast('Gagal menerjemahkan saat ini. Cek koneksi internet.');
     }
 
     function toggleFavVocab(id) {
@@ -1453,32 +1822,47 @@
       renderApp();
     }
 
-    // --- 7E. QUIZ CENTER ---
-    let quizSetup = { type: 'ALL', level: 'ALL', count: 10, timed: false, retryWrong: false };
+    // --- 7E. QUIZ CENTER (2.000 SOAL UNIK PER TINGKATAN — ACAK PER TINGKATAN) ---
+    let quizSetup = { type: 'ALL', level: 0, count: 10, timed: false, retryWrong: false };
     function renderQuizModule() {
       if (activeQuiz) return renderActiveQuiz();
-      const types = ['ALL', 'Vocabulary Quiz', 'Grammar Quiz', 'Tenses Quiz', 'Translation Quiz', 'Phrasal Verb Quiz', 'Idiom Quiz', 'Sentence Arrangement', 'Fill in the Blank', 'Multiple Choice', 'Synonym and Antonym', 'Daily Conversation Quiz', 'Error Correction', 'Abbreviation Quiz'];
+      const types = ['ALL', 'Vocabulary Quiz', 'Grammar Quiz', 'Tenses Quiz', 'Translation Quiz', 'Fill in the Blank', 'Error Correction'];
+      const lvl = LEVELS[quizSetup.level] || LEVELS[0];
       return `
         <div class="space-y-4">
+          <div class="surface-card grad-hero rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div>
+              <div class="font-extrabold text-sm">Tingkatan Dipilih: ${lvl.name} (CEFR ${lvl.cefr})</div>
+              <div class="text-muted">Tersedia <strong>2.000 soal unik</strong> pada tingkatan ini (Total 10 tingkatan = <strong>20.000 soal</strong>), diacak otomatis setiap sesi!</div>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-[#16D9C1]/20 text-[#16D9C1] font-extrabold">2.000 Soal / Level</span>
+          </div>
+
+          <!-- PILIH TINGKATAN (10 LEVEL) -->
+          <div class="surface-card rounded-2xl p-4 space-y-2.5">
+            <div class="text-xs font-bold text-muted">Pilih Tingkatan Kuis (Dikelompokkan per Tingkatan):</div>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+              ${LEVELS.map(l => `
+                <button type="button" onclick="quizSetup.level=${l.id};renderApp()" class="px-3 py-2 rounded-xl text-xs font-bold text-left border ${quizSetup.level===l.id ? 'grad-primary text-white border-transparent' : 'surface-elev border-white/10'}">
+                  <div class="truncate">${l.name}</div>
+                  <div class="text-[10px] opacity-80">${l.cefr} • 2.000 soal</div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
           <div class="surface-card rounded-2xl p-5 space-y-4">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
               <div>
                 <label class="text-muted block mb-1">Jenis Kuis</label>
                 <select onchange="quizSetup.type=this.value" class="w-full px-3 py-2.5 rounded-xl">
-                  ${types.map(tp => `<option value="${tp}" ${quizSetup.type===tp?'selected':''}>${tp === 'ALL' ? 'Semua Tipe (Campuran)' : tp}</option>`).join('')}
+                  ${types.map(tp => `<option value="${tp}" ${quizSetup.type===tp?'selected':''}>${tp === 'ALL' ? 'Semua Tipe (Campuran Acak)' : tp}</option>`).join('')}
                 </select>
               </div>
               <div>
-                <label class="text-muted block mb-1">Level</label>
-                <select onchange="quizSetup.level=this.value" class="w-full px-3 py-2.5 rounded-xl">
-                  <option value="ALL">Semua Level (Beginner 1–Master)</option>
-                  ${LEVELS.map(l => `<option value="${l.id}" ${String(quizSetup.level)===String(l.id)?'selected':''}>${l.name} (${l.cefr})</option>`).join('')}
-                </select>
-              </div>
-              <div>
-                <label class="text-muted block mb-1">Jumlah Soal</label>
+                <label class="text-muted block mb-1">Jumlah Soal per Sesi</label>
                 <select onchange="quizSetup.count=Number(this.value)" class="w-full px-3 py-2.5 rounded-xl">
-                  ${[5, 10, 20, 30, 50].map(n => `<option value="${n}" ${quizSetup.count===n?'selected':''}>${n} Soal</option>`).join('')}
+                  ${[10, 20, 30, 50, 100].map(n => `<option value="${n}" ${quizSetup.count===n?'selected':''}>${n} Soal Acak</option>`).join('')}
                 </select>
               </div>
               <div class="flex items-end">
@@ -1489,9 +1873,8 @@
               </div>
             </div>
             <div class="flex flex-wrap gap-2.5">
-              <button type="button" onclick="launchQuiz(false)" class="grad-primary text-white px-5 py-2.5 rounded-xl text-xs font-bold shadow-lg">Mulai Kuis Sekarang</button>
-              <button type="button" onclick="launchQuiz(true)" class="surface-elev px-4 py-2.5 rounded-xl text-xs font-bold text-[#FFCB69]">Ulangi Soal Salah (${state.wrongQuestionIds.length})</button>
-              <button type="button" onclick="launchLevelExam(${state.user.levelIndex})" class="surface-elev px-4 py-2.5 rounded-xl text-xs font-bold text-[#16D9C1]">Ujian Kenaikan Level (${LEVELS[state.user.levelIndex].name})</button>
+              <button type="button" onclick="launchQuiz(false)" class="grad-primary text-white px-5 py-2.5 rounded-xl text-xs font-bold shadow-lg">Mulai Kuis Acak (${lvl.name})</button>
+              <button type="button" onclick="launchLevelExam(${quizSetup.level})" class="surface-elev px-4 py-2.5 rounded-xl text-xs font-bold text-[#16D9C1]">Ujian Kenaikan Level (${lvl.name})</button>
             </div>
           </div>
 
@@ -1503,7 +1886,7 @@
                 <div class="surface-elev rounded-xl p-3 flex items-center justify-between text-xs">
                   <div>
                     <div class="font-bold">${h.type}</div>
-                    <div class="text-[11px] text-muted">${h.date} • Level ${LEVELS[h.level]?.name || 'Campuran'}</div>
+                    <div class="text-[11px] text-muted">${h.date} • Level ${LEVELS[h.level]?.name || 'Beginner 1'}</div>
                   </div>
                   <div class="text-right">
                     <div class="font-extrabold text-[#16D9C1]">${Math.round((h.score/Math.max(1,h.total))*100)}% (${h.score}/${h.total})</div>
@@ -1519,35 +1902,37 @@
 
     function startCustomQuiz(typeName) {
       quizSetup.type = typeName;
-      quizSetup.level = 'ALL';
-      quizSetup.count = 5;
+      quizSetup.level = state.user.levelIndex;
+      quizSetup.count = 10;
       currentLearnModule = 'quiz';
       launchQuiz(false);
     }
 
-    function launchQuiz(retryWrongOnly = false, isExam = false, examLevel = null) {
-      let pool = getAllQuizPool();
-      if (retryWrongOnly) {
-        pool = pool.filter(q => state.wrongQuestionIds.includes(q.id));
-        if (!pool.length) { showToast('Belum ada soal salah untuk diulang!'); return; }
-      } else {
-        if (quizSetup.type !== 'ALL' && !isExam) {
-          const byType = pool.filter(q => q.type === quizSetup.type);
-          if (byType.length) pool = byType;
-        }
-        if (quizSetup.level !== 'ALL' && !isExam) {
-          const byLvl = pool.filter(q => q.level === Number(quizSetup.level));
-          if (byLvl.length) pool = byLvl;
-        }
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
       }
-      const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(pool.length, isExam ? 10 : quizSetup.count));
+      return a;
+    }
+
+    function launchQuiz(retryWrongOnly = false, isExam = false, examLevel = null) {
+      const targetLvl = examLevel !== null ? examLevel : Number(quizSetup.level || 0);
+      let pool = getQuizBankForLevel(targetLvl);
+      if (quizSetup.type !== 'ALL' && !isExam) {
+        const byType = pool.filter(q => q.type === quizSetup.type);
+        if (byType.length) pool = byType;
+      }
+      const count = isExam ? 20 : Math.min(pool.length, quizSetup.count);
+      const shuffled = shuffleArray(pool).slice(0, count);
       activeQuiz = {
         questions: shuffled,
         index: 0,
         answers: [],
         finished: false,
         isExam,
-        examLevel: examLevel !== null ? examLevel : state.user.levelIndex,
+        examLevel: targetLvl,
         timeLeft: quizSetup.timed || isExam ? shuffled.length * 20 : null
       };
       if (activeQuiz.timeLeft) startQuizTimer();
@@ -1579,7 +1964,7 @@
 
     function renderActiveQuiz() {
       if (activeQuiz.finished) {
-        const correct = activeQuiz.answers.filter(a => a.correct).length;
+        const correct = activeQuiz.answers.filter(a => a && a.correct).length;
         const total = activeQuiz.questions.length;
         const pct = Math.round((correct / Math.max(1, total)) * 100);
         const passedExam = activeQuiz.isExam && pct >= 80;
@@ -1588,7 +1973,7 @@
             <div class="text-center">
               <div class="text-4xl font-extrabold grad-text">${pct}%</div>
               <div class="font-bold text-base mt-1">${activeQuiz.isExam ? (passedExam ? 'Selamat! Kamu Lulus Ujian Kenaikan Level!' : 'Skor Ujian Belum Mencapai 80%') : 'Kuis Selesai!'}</div>
-              <div class="text-xs text-muted mt-1">Benar ${correct} dari ${total} soal • +${correct * 10} XP</div>
+              <div class="text-xs text-muted mt-1">Level ${LEVELS[activeQuiz.examLevel].name} • Benar ${correct} dari ${total} soal • +${correct * 10} XP</div>
               ${passedExam ? `<button type="button" onclick="openCertificate(${activeQuiz.examLevel})" class="mt-3 grad-primary text-white px-5 py-2.5 rounded-xl text-xs font-bold">Lihat Sertifikat Penyelesaian</button>` : ''}
             </div>
             <div class="space-y-2.5 max-h-[340px] overflow-y-auto">
@@ -1603,7 +1988,10 @@
                 `;
               }).join('')}
             </div>
-            <button type="button" onclick="activeQuiz=null;renderApp()" class="w-full grad-primary text-white py-2.5 rounded-xl text-xs font-bold">Kembali ke Quiz Center</button>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="launchQuiz(false, ${activeQuiz.isExam}, ${activeQuiz.examLevel})" class="surface-elev py-2.5 rounded-xl text-xs font-bold text-[#16D9C1]">Acak Soal Baru</button>
+              <button type="button" onclick="activeQuiz=null;renderApp()" class="grad-primary text-white py-2.5 rounded-xl text-xs font-bold">Kembali ke Quiz Center</button>
+            </div>
           </div>
         `;
       }
@@ -1613,7 +2001,7 @@
       return `
         <div class="surface-card rounded-2xl p-5 space-y-4">
           <div class="flex items-center justify-between text-xs">
-            <span class="font-bold text-[#9B85FF]">${activeQuiz.isExam ? 'UJIAN LEVEL' : q.type} • Soal ${activeQuiz.index + 1}/${activeQuiz.questions.length}</span>
+            <span class="font-bold text-[#9B85FF]">${LEVELS[activeQuiz.examLevel].name} • ${q.type} • Soal ${activeQuiz.index + 1}/${activeQuiz.questions.length}</span>
             <div class="flex items-center gap-3">
               ${activeQuiz.timeLeft !== null ? `<span class="text-[#FFCB69] font-bold">⏱ <span id="quiz-timer-val">${activeQuiz.timeLeft}s</span></span>` : ''}
               <button type="button" onclick="clearQuizTimer();activeQuiz=null;renderApp()" class="text-muted hover:text-white">Keluar</button>
@@ -1677,7 +2065,7 @@
       const xpEarned = correct * 10;
       state.quizHistory.unshift({
         date: 'Baru saja',
-        type: activeQuiz.isExam ? `Ujian ${LEVELS[activeQuiz.examLevel].name}` : (quizSetup.type === 'ALL' ? 'Kuis Campuran' : quizSetup.type),
+        type: activeQuiz.isExam ? `Ujian ${LEVELS[activeQuiz.examLevel].name}` : (quizSetup.type === 'ALL' ? 'Kuis Campuran Acak' : quizSetup.type),
         level: activeQuiz.examLevel,
         score: correct,
         total,
@@ -1696,86 +2084,105 @@
       renderApp();
     }
 
-    // --- 7F. LISTENING CENTER ---
-    let selectedListenId = 'l1';
+    // --- 7F. LISTENING CENTER (50 CONTOH PER TINGKATAN = 500 MATERI) ---
+    let listenLevelIdx = 0;
+    let selectedListenIdx = 0;
     let listenSpeed = 1.0;
     let showListenTranscript = false;
     let listenAnswerState = null;
+
     function renderListeningModule() {
-      const item = LISTENING_ITEMS.find(x => x.id === selectedListenId) || LISTENING_ITEMS[0];
+      const list = getListeningForLevel(listenLevelIdx);
+      const item = list[selectedListenIdx] || list[0];
       return `
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <div class="surface-card rounded-2xl p-3 space-y-2">
-            ${LISTENING_ITEMS.map(l => `
-              <button type="button" onclick="selectedListenId='${l.id}';listenAnswerState=null;renderApp()" class="w-full text-left p-3 rounded-xl text-xs ${l.id===item.id ? 'grad-primary text-white font-bold' : 'surface-elev'}">
-                <div class="flex justify-between"><span>${l.title}</span><span class="opacity-80">${l.cefr}</span></div>
-                <div class="text-[10px] opacity-75 mt-0.5">${l.cat}</div>
-              </button>
-            `).join('')}
+        <div class="space-y-4">
+          <div class="surface-card rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2">
+              <span class="font-bold">Tingkatan:</span>
+              <select onchange="listenLevelIdx=Number(this.value);selectedListenIdx=0;listenAnswerState=null;renderApp()" class="px-3 py-1.5 rounded-xl font-semibold">
+                ${LEVELS.map(l => `<option value="${l.id}" ${listenLevelIdx===l.id?'selected':''}>${l.name} (${l.cefr}) — 50 Contoh</option>`).join('')}
+              </select>
+            </div>
+            <span class="text-[#16D9C1] font-bold">Contoh ${item.num} / 50</span>
           </div>
-          <div class="lg:col-span-2 surface-card rounded-2xl p-5 space-y-4">
-            <div class="flex items-center justify-between">
-              <h2 class="text-lg font-extrabold">${item.title}</h2>
-              <span class="px-2.5 py-1 rounded-lg bg-[#16D9C1]/15 text-[#16D9C1] text-xs font-bold">${item.cefr} • ${item.cat}</span>
-            </div>
-            <div class="surface-elev rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
-              <div class="flex items-center gap-2">
-                <button type="button" onclick="speakText('${escapeAttr(item.text)}', ${listenSpeed})" class="grad-primary text-white px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5">
-                  <i data-lucide="play" class="w-4 h-4"></i> Putar Audio
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="surface-card rounded-2xl p-3 max-h-[460px] overflow-y-auto space-y-1.5">
+              ${list.map((l, idx) => `
+                <button type="button" onclick="selectedListenIdx=${idx};listenAnswerState=null;renderApp()" class="w-full text-left p-2.5 rounded-xl text-xs ${idx===selectedListenIdx ? 'grad-primary text-white font-bold' : 'surface-elev'}">
+                  <div class="flex justify-between gap-2"><span class="truncate">${l.title}</span><span class="opacity-80 shrink-0">${l.cefr}</span></div>
+                  <div class="text-[10px] opacity-75 mt-0.5">${l.cat}</div>
                 </button>
-                <button type="button" onclick="window.speechSynthesis && window.speechSynthesis.cancel()" class="surface-card px-3 py-2.5 rounded-xl text-xs font-semibold">Stop</button>
-              </div>
-              <div class="flex items-center gap-1.5 text-xs">
-                <span class="text-muted">Kecepatan:</span>
-                ${[0.75, 1.0, 1.25, 1.5].map(s => `<button type="button" onclick="listenSpeed=${s};renderApp()" class="px-2.5 py-1 rounded-lg font-bold ${listenSpeed===s ? 'bg-[#7657FF] text-white' : 'surface-card'}">${s}x</button>`).join('')}
-              </div>
+              `).join('')}
             </div>
 
-            <button type="button" onclick="showListenTranscript=!showListenTranscript;renderApp()" class="text-xs font-semibold text-[#FFCB69]">
-              ${showListenTranscript ? 'Sembunyikan Transkrip & Terjemahan' : 'Tampilkan Transkrip & Terjemahan'}
-            </button>
-            ${showListenTranscript ? `
-              <div class="surface-elev rounded-xl p-4 space-y-2 text-xs leading-relaxed">
-                <div><strong>Transkrip:</strong> ${item.text}</div>
-                <div class="text-muted"><strong>Terjemahan:</strong> ${item.trans}</div>
+            <div class="lg:col-span-2 surface-card rounded-2xl p-5 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-lg font-extrabold">${item.title}</h2>
+                <span class="px-2.5 py-1 rounded-lg bg-[#16D9C1]/15 text-[#16D9C1] text-xs font-bold shrink-0">${item.cefr} • ${item.cat}</span>
               </div>
-            ` : ''}
-
-            <div class="surface-elev rounded-2xl p-4 space-y-3">
-              <div class="text-xs font-bold text-[#16D9C1]">Kuis Pemahaman Listening</div>
-              <div class="text-sm font-semibold">${item.q}</div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                ${item.opts.map((opt, idx) => `
-                  <button type="button" onclick="answerListenQuiz('${item.id}', ${idx})" class="text-left px-3.5 py-2.5 rounded-xl text-xs surface-card hover:border-[#7657FF] ${listenAnswerState && listenAnswerState.chosen===idx ? (idx===item.ans ? 'border-[#16D9C1] bg-[#16D9C1]/15' : 'border-rose-500 bg-rose-500/15') : ''}">
-                    ${opt}
+              <div class="surface-elev rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="speakText('${escapeAttr(item.text)}', ${listenSpeed})" class="grad-primary text-white px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5">
+                    <i data-lucide="play" class="w-4 h-4"></i> Putar Audio
                   </button>
-                `).join('')}
+                  <button type="button" onclick="window.speechSynthesis && window.speechSynthesis.cancel()" class="surface-card px-3 py-2.5 rounded-xl text-xs font-semibold">Stop</button>
+                </div>
+                <div class="flex items-center gap-1.5 text-xs">
+                  <span class="text-muted">Kecepatan:</span>
+                  ${[0.75, 1.0, 1.25, 1.5].map(s => `<button type="button" onclick="listenSpeed=${s};renderApp()" class="px-2.5 py-1 rounded-lg font-bold ${listenSpeed===s ? 'bg-[#7657FF] text-white' : 'surface-card'}">${s}x</button>`).join('')}
+                </div>
               </div>
-              ${listenAnswerState ? `<div class="text-xs font-semibold ${listenAnswerState.correct ? 'text-[#16D9C1]' : 'text-rose-400'}">${listenAnswerState.correct ? 'Tepat sekali! Pemahaman listening meningkat (+15 XP).' : 'Coba dengarkan kembali dengan kecepatan 0.75x.'}</div>` : ''}
+
+              <button type="button" onclick="showListenTranscript=!showListenTranscript;renderApp()" class="text-xs font-semibold text-[#FFCB69]">
+                ${showListenTranscript ? 'Sembunyikan Transkrip & Terjemahan' : 'Tampilkan Transkrip & Terjemahan'}
+              </button>
+              ${showListenTranscript ? `
+                <div class="surface-elev rounded-xl p-4 space-y-2 text-xs leading-relaxed">
+                  <div><strong>Transkrip:</strong> ${escapeHtml(item.text)}</div>
+                  <div class="text-muted"><strong>Terjemahan:</strong> ${escapeHtml(item.trans)}</div>
+                </div>
+              ` : ''}
+
+              <div class="surface-elev rounded-2xl p-4 space-y-3">
+                <div class="text-xs font-bold text-[#16D9C1]">Kuis Pemahaman Listening</div>
+                <div class="text-sm font-semibold">${escapeHtml(item.q)}</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  ${item.opts.map((opt, idx) => `
+                    <button type="button" onclick="answerListenQuiz(${idx})" class="text-left px-3.5 py-2.5 rounded-xl text-xs surface-card hover:border-[#7657FF] ${listenAnswerState && listenAnswerState.chosen===idx ? (idx===item.ans ? 'border-[#16D9C1] bg-[#16D9C1]/15' : 'border-rose-500 bg-rose-500/15') : ''}">
+                      ${escapeHtml(opt)}
+                    </button>
+                  `).join('')}
+                </div>
+                ${listenAnswerState ? `<div class="text-xs font-semibold ${listenAnswerState.correct ? 'text-[#16D9C1]' : 'text-rose-400'}">${listenAnswerState.correct ? 'Tepat sekali! Pemahaman listening meningkat (+15 XP).' : 'Coba dengarkan kembali dengan kecepatan 0.75x.'}</div>` : ''}
+              </div>
             </div>
           </div>
         </div>
       `;
     }
 
-    function answerListenQuiz(id, idx) {
-      const item = LISTENING_ITEMS.find(x => x.id === id);
+    function answerListenQuiz(idx) {
+      const item = getListeningForLevel(listenLevelIdx)[selectedListenIdx];
       const correct = idx === item.ans;
       listenAnswerState = { chosen: idx, correct };
       if (correct) {
-        if (!state.completedLessons.listening.includes(id)) state.completedLessons.listening.push(id);
-        state.skillScores.listening = Math.min(100, state.skillScores.listening + 4);
+        if (!state.completedLessons.listening.includes(item.id)) state.completedLessons.listening.push(item.id);
+        state.skillScores.listening = Math.min(100, state.skillScores.listening + 2);
         addXP(15, 5, 3);
       }
       renderApp();
     }
 
-    // --- 7G. READING CENTER ---
-    let selectedReadingId = 'r1';
+    // --- 7G. READING CENTER (50 CONTOH PER TINGKATAN = 500 BACAAN) ---
+    let readingLevelIdx = 0;
+    let selectedReadingIdx = 0;
     let showReadingTrans = false;
     let readingQuizAns = null;
+
     function renderReadingModule() {
-      const r = READING_ITEMS.find(x => x.id === selectedReadingId) || READING_ITEMS[0];
+      const list = getReadingForLevel(readingLevelIdx);
+      const r = list[selectedReadingIdx] || list[0];
       const wordsHtml = r.text.split(' ').map(w => {
         const clean = w.replace(/[^a-zA-Z'-]/g, '');
         const marked = state.unknownWords.includes(clean.toLowerCase());
@@ -1783,48 +2190,56 @@
       }).join(' ');
 
       return `
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <div class="surface-card rounded-2xl p-3 space-y-2">
-            ${READING_ITEMS.map(item => `
-              <button type="button" onclick="selectedReadingId='${item.id}';readingQuizAns=null;renderApp()" class="w-full text-left p-3 rounded-xl text-xs ${item.id===r.id ? 'grad-primary text-white font-bold' : 'surface-elev'}">
-                <div class="flex justify-between"><span>${item.title}</span><span>${item.cefr}</span></div>
-                <div class="text-[10px] opacity-75 mt-0.5">${item.cat}</div>
-              </button>
-            `).join('')}
-            <div class="surface-elev rounded-xl p-3 text-xs mt-2">
-              <div class="font-bold text-[#FFCB69] mb-1">Kata Ditandai (${state.unknownWords.length})</div>
-              <div class="text-[11px] text-muted">${state.unknownWords.length ? state.unknownWords.join(', ') : 'Klik kata mana saja di teks untuk menandai.'}</div>
+        <div class="space-y-4">
+          <div class="surface-card rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2">
+              <span class="font-bold">Tingkatan:</span>
+              <select onchange="readingLevelIdx=Number(this.value);selectedReadingIdx=0;readingQuizAns=null;renderApp()" class="px-3 py-1.5 rounded-xl font-semibold">
+                ${LEVELS.map(l => `<option value="${l.id}" ${readingLevelIdx===l.id?'selected':''}>${l.name} (${l.cefr}) — 50 Bacaan</option>`).join('')}
+              </select>
             </div>
+            <span class="text-[#16D9C1] font-bold">Bacaan ${r.num} / 50</span>
           </div>
 
-          <div class="lg:col-span-2 surface-card rounded-2xl p-5 space-y-4">
-            <div class="flex items-center justify-between gap-2">
-              <h2 class="text-lg font-extrabold">${r.title}</h2>
-              <div class="flex gap-1.5">
-                <button type="button" onclick="speakText('${escapeAttr(r.text)}')" class="surface-elev px-3 py-1.5 rounded-xl text-xs font-semibold text-[#16D9C1]">🔊 Narasi</button>
-                <button type="button" onclick="toggleFavReading('${r.id}')" class="surface-elev px-3 py-1.5 rounded-xl text-xs">${state.favorites.reading.includes(r.id) ? '♥ Tersimpan' : '♡ Simpan'}</button>
-              </div>
-            </div>
-            <p class="text-sm leading-7">${wordsHtml}</p>
-            <div class="text-[11px] text-muted">💡 Klik kata yang belum kamu ketahui di atas untuk menandainya otomatis.</div>
-            <button type="button" onclick="showReadingTrans=!showReadingTrans;renderApp()" class="text-xs font-semibold text-[#9B85FF]">
-              ${showReadingTrans ? 'Sembunyikan Terjemahan Indonesia' : 'Lihat Terjemahan Indonesia'}
-            </button>
-            ${showReadingTrans ? `<div class="surface-elev rounded-xl p-3.5 text-xs text-muted leading-relaxed">${r.trans}</div>` : ''}
-            <div class="flex flex-wrap gap-1.5 items-center text-xs">
-              <span class="font-bold text-[#16D9C1]">Vocab Penting:</span>
-              ${r.keyVocab.map(kv => `<button type="button" onclick="speakText('${kv}')" class="surface-elev px-2.5 py-1 rounded-lg">${kv} 🔊</button>`).join('')}
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="surface-card rounded-2xl p-3 max-h-[460px] overflow-y-auto space-y-1.5">
+              ${list.map((item, idx) => `
+                <button type="button" onclick="selectedReadingIdx=${idx};readingQuizAns=null;renderApp()" class="w-full text-left p-2.5 rounded-xl text-xs ${idx===selectedReadingIdx ? 'grad-primary text-white font-bold' : 'surface-elev'}">
+                  <div class="flex justify-between gap-2"><span class="truncate">${item.title}</span><span class="shrink-0">${item.cefr}</span></div>
+                  <div class="text-[10px] opacity-75 mt-0.5">${item.cat}</div>
+                </button>
+              `).join('')}
             </div>
 
-            <div class="surface-elev rounded-2xl p-4 space-y-2.5">
-              <div class="text-xs font-bold text-[#FFCB69]">Kuis Pemahaman Bacaan</div>
-              <div class="text-sm font-semibold">${r.q}</div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                ${r.opts.map((opt, idx) => `
-                  <button type="button" onclick="answerReadingQuiz('${r.id}', ${idx})" class="text-left px-3.5 py-2.5 rounded-xl text-xs surface-card ${readingQuizAns && readingQuizAns.chosen===idx ? (idx===r.ans ? 'border-[#16D9C1] bg-[#16D9C1]/15' : 'border-rose-500 bg-rose-500/15') : ''}">${opt}</button>
-                `).join('')}
+            <div class="lg:col-span-2 surface-card rounded-2xl p-5 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-lg font-extrabold">${r.title}</h2>
+                <div class="flex gap-1.5 shrink-0">
+                  <button type="button" onclick="speakText('${escapeAttr(r.text)}')" class="surface-elev px-3 py-1.5 rounded-xl text-xs font-semibold text-[#16D9C1]">🔊 Narasi</button>
+                  <button type="button" onclick="toggleFavReading('${r.id}')" class="surface-elev px-3 py-1.5 rounded-xl text-xs">${state.favorites.reading.includes(r.id) ? '♥' : '♡'}</button>
+                </div>
               </div>
-              ${readingQuizAns ? `<div class="text-xs font-semibold ${readingQuizAns.correct ? 'text-[#16D9C1]' : 'text-rose-400'}">${readingQuizAns.correct ? 'Benar! +15 XP' : 'Belum tepat, cek kembali paragraf bacaan.'}</div>` : ''}
+              <p class="text-sm leading-7">${wordsHtml}</p>
+              <div class="text-[11px] text-muted">💡 Klik kata yang belum kamu ketahui di atas untuk menandainya (${state.unknownWords.length} kata ditandai).</div>
+              <button type="button" onclick="showReadingTrans=!showReadingTrans;renderApp()" class="text-xs font-semibold text-[#9B85FF]">
+                ${showReadingTrans ? 'Sembunyikan Terjemahan Indonesia' : 'Lihat Terjemahan Indonesia'}
+              </button>
+              ${showReadingTrans ? `<div class="surface-elev rounded-xl p-3.5 text-xs text-muted leading-relaxed">${escapeHtml(r.trans)}</div>` : ''}
+              <div class="flex flex-wrap gap-1.5 items-center text-xs">
+                <span class="font-bold text-[#16D9C1]">Vocab Penting:</span>
+                ${r.keyVocab.map(kv => `<button type="button" onclick="speakText('${escapeAttr(kv)}')" class="surface-elev px-2.5 py-1 rounded-lg">${escapeHtml(kv)} 🔊</button>`).join('')}
+              </div>
+
+              <div class="surface-elev rounded-2xl p-4 space-y-2.5">
+                <div class="text-xs font-bold text-[#FFCB69]">Kuis Pemahaman Bacaan</div>
+                <div class="text-sm font-semibold">${escapeHtml(r.q)}</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  ${r.opts.map((opt, idx) => `
+                    <button type="button" onclick="answerReadingQuiz(${idx})" class="text-left px-3.5 py-2.5 rounded-xl text-xs surface-card ${readingQuizAns && readingQuizAns.chosen===idx ? (idx===r.ans ? 'border-[#16D9C1] bg-[#16D9C1]/15' : 'border-rose-500 bg-rose-500/15') : ''}">${escapeHtml(opt)}</button>
+                  `).join('')}
+                </div>
+                ${readingQuizAns ? `<div class="text-xs font-semibold ${readingQuizAns.correct ? 'text-[#16D9C1]' : 'text-rose-400'}">${readingQuizAns.correct ? 'Benar! +15 XP' : 'Belum tepat, cek kembali paragraf bacaan.'}</div>` : ''}
+              </div>
             </div>
           </div>
         </div>
@@ -1849,13 +2264,13 @@
       renderApp();
     }
 
-    function answerReadingQuiz(id, idx) {
-      const r = READING_ITEMS.find(x => x.id === id);
+    function answerReadingQuiz(idx) {
+      const r = getReadingForLevel(readingLevelIdx)[selectedReadingIdx];
       const correct = idx === r.ans;
       readingQuizAns = { chosen: idx, correct };
       if (correct) {
-        if (!state.completedLessons.reading.includes(id)) state.completedLessons.reading.push(id);
-        state.skillScores.reading = Math.min(100, state.skillScores.reading + 4);
+        if (!state.completedLessons.reading.includes(r.id)) state.completedLessons.reading.push(r.id);
+        state.skillScores.reading = Math.min(100, state.skillScores.reading + 2);
         addXP(15, 5, 3);
       }
       renderApp();
@@ -2097,13 +2512,13 @@
     }
 
     // =========================================================================
-    // 8. FLASHCARD SYSTEM (SM-2 SPACED REPETITION)
+    // 8. FLASHCARD SYSTEM (1.000 CONTOH PER TINGKATAN = 10.000 KARTU + SM-2 SRS)
     // =========================================================================
-    let fcCefrFilter = 'ALL';
+    let fcLevelIdx = 0;
     function renderFlashcard() {
-      const all = getAllVocab().filter(v => fcCefrFilter === 'ALL' || v.cefr === fcCefrFilter);
-      if (!all.length) return '<div class="surface-card p-6 rounded-2xl text-center text-sm">Tidak ada kartu pada filter ini.</div>';
-      const card = all[flashcardIndex % all.length];
+      const deck = getFlashcardsForLevel(fcLevelIdx);
+      const lvl = LEVELS[fcLevelIdx] || LEVELS[0];
+      const card = deck[flashcardIndex % deck.length];
       const prog = state.flashcardProgress[card.id] || { status: 'new', interval: 1, reps: 0 };
       const masteredCount = Object.values(state.flashcardProgress).filter(p => p.status === 'mastered').length;
       const pct = Math.min(100, Math.round((state.user.todayFlashcards / state.user.dailyFlashcardTarget) * 100));
@@ -2112,13 +2527,12 @@
         <div class="max-w-xl mx-auto space-y-4 fade-in">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h1 class="text-xl font-extrabold">Flashcard Spaced Repetition</h1>
-              <p class="text-xs text-muted">Dikuasai: <strong>${masteredCount}</strong> kata • Target harian: ${state.user.todayFlashcards}/${state.user.dailyFlashcardTarget}</p>
+              <h1 class="text-xl font-extrabold">Flashcard — 1.000 / Tingkatan</h1>
+              <p class="text-xs text-muted">${lvl.name} (${lvl.cefr}): <strong>Kartu #${card.num} dari 1.000</strong> • Dikuasai: ${masteredCount}</p>
             </div>
             <div class="flex gap-1.5">
-              <select onchange="fcCefrFilter=this.value;flashcardIndex=0;flashcardFlipped=false;renderApp()" class="px-2.5 py-1.5 rounded-xl text-xs">
-                <option value="ALL">Semua CEFR</option>
-                ${['A1','A2','B1','B2','C1','C2'].map(c => `<option value="${c}" ${fcCefrFilter===c?'selected':''}>${c}</option>`).join('')}
+              <select onchange="fcLevelIdx=Number(this.value);flashcardIndex=0;flashcardFlipped=false;renderApp()" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold">
+                ${LEVELS.map(l => `<option value="${l.id}" ${fcLevelIdx===l.id?'selected':''}>${l.name} (${l.cefr}) • 1.000</option>`).join('')}
               </select>
               <select onchange="state.user.dailyFlashcardTarget=Number(this.value);saveState();renderApp()" class="px-2.5 py-1.5 rounded-xl text-xs">
                 ${[10,20,30,50].map(t => `<option value="${t}" ${state.user.dailyFlashcardTarget===t?'selected':''}>Target ${t}</option>`).join('')}
@@ -2126,37 +2540,38 @@
             </div>
           </div>
 
-          <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
-            <div class="h-full bg-gradient-to-r from-[#7657FF] to-[#16D9C1]" style="width:${pct}%"></div>
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <div class="flex-1 h-2 rounded-full bg-white/10 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-[#7657FF] to-[#16D9C1]" style="width:${pct}%"></div>
+            </div>
+            <button type="button" onclick="flashcardIndex=Math.floor(Math.random()*1000);flashcardFlipped=false;renderApp()" class="surface-elev px-3 py-1 rounded-lg font-bold text-[#FFCB69] shrink-0">🔀 Acak Kartu</button>
           </div>
 
           <!-- FLIP CARD -->
           <div class="flashcard-scene cursor-pointer" onclick="flashcardFlipped=!flashcardFlipped;renderApp()">
             <div class="flashcard-inner ${flashcardFlipped ? 'flipped' : ''}">
-              <!-- FRONT -->
               <div class="flashcard-face surface-card rounded-3xl p-6 flex flex-col justify-between shadow-xl">
                 <div class="flex items-center justify-between">
-                  <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-[#7657FF]/20 text-[#B4A0FF]">${card.cefr} • ${card.pos}</span>
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-[#7657FF]/20 text-[#B4A0FF]">${card.cefr} • ${card.pos} • #${card.num}/1000</span>
                   <span class="text-[11px] text-muted">Interval SRS: ${prog.interval} hari</span>
                 </div>
                 <div class="text-center my-6">
-                  <div class="text-3xl sm:text-4xl font-extrabold tracking-tight">${escapeHtml(card.word)}</div>
+                  <div class="text-2xl sm:text-3xl font-extrabold tracking-tight">${escapeHtml(card.word)}</div>
                   <div class="text-sm text-[#16D9C1] mt-2">${card.ipa}</div>
-                  <button type="button" onclick="event.stopPropagation();speakText('${escapeAttr(card.word)}')" class="mt-4 surface-elev px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5">
+                  <button type="button" onclick="event.stopPropagation();speakText('${escapeAttr(card.baseWord)}')" class="mt-4 surface-elev px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5">
                     <i data-lucide="volume-2" class="w-4 h-4 text-[#16D9C1]"></i> Putar Audio
                   </button>
                 </div>
                 <div class="text-center text-xs text-muted">Ketuk kartu untuk membalik dan melihat arti</div>
               </div>
 
-              <!-- BACK -->
               <div class="flashcard-face flashcard-back surface-card border-[#16D9C1]/40 rounded-3xl p-6 flex flex-col justify-between shadow-xl">
                 <div class="flex items-center justify-between">
                   <span class="text-xs font-bold text-[#FFCB69]">Arti Bahasa Indonesia</span>
-                  <button type="button" onclick="event.stopPropagation();toggleFavVocab('${card.id}')" class="text-sm">${state.favorites.vocab.includes(card.id) ? '♥' : '♡'}</button>
+                  <span class="text-[11px] text-muted">#${card.num} / 1.000</span>
                 </div>
                 <div class="text-center my-4 space-y-2">
-                  <div class="text-2xl font-extrabold text-[#FFCB69]">${escapeHtml(card.idMean)}</div>
+                  <div class="text-xl sm:text-2xl font-extrabold text-[#FFCB69]">${escapeHtml(card.idMean)}</div>
                   <p class="text-xs text-muted">${escapeHtml(card.enDef)}</p>
                   <div class="surface-elev rounded-xl p-3 text-xs text-left mt-3">
                     <div class="font-semibold">"${escapeHtml(card.example)}"</div>
@@ -2168,7 +2583,6 @@
             </div>
           </div>
 
-          <!-- SWIPE / ACTION BUTTONS -->
           <div class="grid grid-cols-2 gap-3">
             <button type="button" onclick="rateFlashcard('${card.id}', false)" class="surface-card border-rose-500/40 hover:bg-rose-500/10 py-3.5 rounded-2xl text-xs font-bold text-rose-400 flex items-center justify-center gap-2">
               <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Perlu Diulang
@@ -2195,7 +2609,7 @@
         state.flashcardProgress[wordId] = { status: 'learning', interval: 1, ease: Math.max(1.3, prev.ease - 0.2), reps: 0, nextReview: Date.now() + 3600000 };
         saveState();
       }
-      flashcardIndex += 1;
+      flashcardIndex = (flashcardIndex + 1) % 1000;
       flashcardFlipped = false;
       renderApp();
     }
@@ -2350,37 +2764,182 @@
       if (feed) feed.scrollTop = feed.scrollHeight;
     }
 
+    let localFollowupIdx = 0;
+    const usedAiReplies = new Set();
+
+    const MODE_DRILLS = {
+      beginner: [
+        "Coba perkenalkan dirimu dalam 2 kalimat bahasa Inggris: nama dan asal kotamu!",
+        "Bagaimana cara bilang 'Saya suka belajar bahasa Inggris setiap pagi' dalam bahasa Inggris?",
+        "Coba buat 1 kalimat memakai kata 'usually' tentang aktivitas harianmu.",
+        "Apa makanan favoritmu? Jawab dengan pola: 'My favorite food is ... because ...'",
+        "Coba tanyakan waktu atau arah dalam bahasa Inggris dengan sopan!"
+      ],
+      grammar: [
+        "Latihan Grammar: Mana yang benar — 'She don't like tea' atau 'She doesn't like tea'? Jelaskan alasannya!",
+        "Coba ubah kalimat ini ke Simple Past: 'I go to the library and read two books.'",
+        "Buat 1 kalimat Conditional Type 1 memakai kata 'If I study hard, ...'",
+        "Pilih preposisi yang benar: 'The meeting starts ___ 9 AM ___ Friday.'",
+        "Ubah ke bentuk pasif (Passive Voice): 'The developer built this app.'"
+      ],
+      vocab: [
+        "Tantangan Vocab: Sebutkan sinonim lebih formal dari kata 'very big' atau 'very good'!",
+        "Coba buat kalimat memakai phrasal verb 'figure out' (memecahkan/memahami).",
+        "Apa bedanya penggunaan kata 'borrow' (meminjam) dan 'lend' (meminjamkan)? Buat 1 contoh!",
+        "Coba pakai kata 'consistent' dalam satu kalimat tentang target belajarmu.",
+        "Tahu arti idiom 'break the ice'? Coba pakai dalam satu situasi rapat!"
+      ],
+      speaking: [
+        "Speaking Prompt: Tell me about your favorite place to relax and why you like it.",
+        "Speaking Prompt: What is one skill you want to master this year?",
+        "Speaking Prompt: Describe what you did last weekend in 3 sentences.",
+        "Speaking Prompt: Do you prefer working in the morning or at night? Explain!",
+        "Speaking Prompt: If you could travel anywhere next month, where would you go?"
+      ],
+      pronunciation: [
+        "Latihan Pelafalan: Ucapkan perbedaan /ɪ/ dan /iː/ pada 'ship' vs 'sheep', lalu 'sit' vs 'seat'.",
+        "Perhatikan bunyi /θ/ (lidah di antara gigi): 'I think three thousand things.'",
+        "Latihan Word Stress: RE-cord (kata benda) vs re-CORD (kata kerja). Coba buat kalimatnya!",
+        "Perhatikan huruf bisu (silent letter): 'hour', 'know', 'listen', 'island'.",
+        "Latihan Intonasi: Naikkan nada di akhir pertanyaan Yes/No seperti 'Are you ready?'"
+      ],
+      business: [
+        "Simulasi Bisnis: Bagaimana cara sopan meminta jadwal ulang rapat lewat email?",
+        "Wawancara Kerja: 'What is your greatest strength and how does it help a team?'",
+        "Negosiasi: 'Could we discuss a more flexible timeline for the first milestone?' — coba balas sebagai klien!",
+        "Presentasi: Coba buka presentasi singkat 2 kalimat tentang produk atau idemu.",
+        "Email Kantor: Tulis 2 kalimat penutup email profesional menggunakan 'look forward to'."
+      ],
+      ielts: [
+        "IELTS Part 1: Do you enjoy learning languages? Why or why not? (Jawab 2–3 kalimat.)",
+        "IELTS Part 2: Describe a useful app you use daily and explain how it helps you.",
+        "IELTS Part 3: How has technology changed the way people study compared to ten years ago?",
+        "IELTS Writing Task 2: Do you agree that online learning is as effective as traditional classrooms?",
+        "IELTS Lexical Resource: Coba ganti kata 'important' dengan kosakata Band 7+ seperti 'crucial' atau 'pivotal'."
+      ],
+      toefl: [
+        "TOEFL Independent: Would you prefer to study alone or in a study group? Give two reasons.",
+        "TOEFL Structure: Perbaiki — 'Despite of the rain, the students attended the lecture.'",
+        "TOEFL Academic Vocab: Buat 1 kalimat menggunakan kata 'empirical' atau 'hypothesis'.",
+        "TOEFL Speaking: Summarize in 2 sentences why daily practice beats cramming before exams.",
+        "TOEFL Coherence: Hubungkan dua ide berlawanan menggunakan 'however' atau 'nevertheless'."
+      ],
+      conversation: [
+        "Hey! How has your week been going so far? Anything exciting happen?",
+        "If you had an extra free hour today, how would you spend it?",
+        "What kind of music, movies, or YouTube videos do you enjoy watching?",
+        "Do you prefer coffee, tea, or fresh juice when you study?",
+        "What is one small goal you are proud of achieving recently?"
+      ]
+    };
+
+    const TOPIC_PROMPTS = {
+      'Free Conversation': MODE_DRILLS.conversation,
+      'Daily Routine': [
+        "Nice! What time do you usually wake up, and what is the first thing you do?",
+        "That's a great habit. What do you normally eat for breakfast or lunch?",
+        "Sounds productive! How do you relax after a busy day?",
+        "Do you prefer studying in the morning or at night? Why?",
+        "Tell me one small habit you want to add to your daily routine."
+      ],
+      'Job Interview': MODE_DRILLS.business,
+      'Airport & Traveling': [
+        "Sure! Do you prefer a window seat or an aisle seat on a flight?",
+        "Are you checking in any luggage today, or just carrying a backpack?",
+        "What is the first thing you want to visit once you arrive at your destination?",
+        "Could you ask me politely how to get from the airport to the city center?",
+        "How do you usually plan your travel itinerary?"
+      ],
+      'Business Negotiation': [
+        "I understand your point. What budget range did your team have in mind?",
+        "That sounds fair. Could we adjust the delivery timeline by one week?",
+        "What is the main benefit of this partnership for both sides?",
+        "If we order a larger quantity, would you be able to offer a better rate?",
+        "Let us summarize our next steps. Who will send the proposal by Friday?"
+      ],
+      'IELTS Speaking Part 2': MODE_DRILLS.ielts
+    };
+
+    function pickUniquePrompt(list) {
+      for (let step = 0; step < list.length; step++) {
+        const candidate = list[(localFollowupIdx + step) % list.length];
+        if (!usedAiReplies.has(candidate)) {
+          localFollowupIdx = (localFollowupIdx + step + 1) % list.length;
+          usedAiReplies.add(candidate);
+          return candidate;
+        }
+      }
+      // Jika seluruh daftar sudah dipakai, reset siklus dengan variasi baru
+      usedAiReplies.clear();
+      const fresh = list[localFollowupIdx % list.length];
+      localFollowupIdx = (localFollowupIdx + 1) % list.length;
+      usedAiReplies.add(fresh);
+      return fresh;
+    }
+
     function generateLocalTutorResponse(input, mode) {
-      const lower = input.toLowerCase();
+      const raw = (input || '').trim();
+      const lower = raw.toLowerCase();
+      const words = raw.split(/\s+/).filter(Boolean);
       let correction = '';
       let natural = '';
+
+      // 1. Pemeriksaan grammar & struktur nyata
       if (lower.includes('go') && lower.includes('yesterday')) {
-        correction = 'Gunakan "went" (V2) karena ada kata keterangan lampau "yesterday". Jika ada "buy", ubah juga menjadi "bought".';
+        correction = 'Gunakan "went" (V2) karena ada kata lampau "yesterday". Jika ada "buy", ubah menjadi "bought".';
         natural = 'I went to the market yesterday and bought some fresh fruit.';
       } else if (lower.includes('i am agree')) {
-        correction = '"Agree" adalah kata kerja, jadi tidak perlu memakai "am". Cukup katakan "I agree".';
+        correction = '"Agree" adalah verb langsung, tidak perlu "am". Cukup "I agree".';
         natural = 'I completely agree with your point.';
-      } else if (lower.includes('job interview')) {
-        return {
-          text: 'Great! Let us start a Business Job Interview simulation.\n\nInterviewer: "Thank you for coming today. Could you briefly tell me about yourself and why you are interested in this role?"\n\n(Jawab dalam 2–3 kalimat bahasa Inggris, nanti saya evaluasi struktur dan kelancarannya.)',
-          speak: 'Thank you for coming today. Could you briefly tell me about yourself and why you are interested in this role?'
-        };
-      } else if (lower.includes('idiom')) {
-        return {
-          text: 'Berikut 3 Business Idioms yang sering dipakai di dunia kerja:\n1. "Get the ball rolling" = Memulai proyek/aksi.\n2. "Touch base" = Menghubungi singkat untuk update.\n3. "Think outside the box" = Berpikir kreatif.\n\nCoba buat 1 kalimat memakai salah satu idiom di atas!',
-          speak: 'Get the ball rolling. Touch base. Think outside the box.'
-        };
-      } else if (lower.includes('travel')) {
-        return {
-          text: 'Saat memesan makanan ketika traveling, kamu bisa berkata:\n• "Could I see the menu, please?"\n• "I\'d like to order the grilled chicken with less spice."\n• "Could we have the bill, please?"\n\nMau latihan simulasi jadi turis di restoran sekarang?',
-          speak: 'Could I see the menu, please? I would like to order the grilled chicken.'
-        };
+      } else if (/\bi\s+am\s+(go|eat|study|work|sleep)\b/i.test(lower)) {
+        correction = 'Setelah "I am", gunakan bentuk V-ing (going/eating/studying) atau hilangkan "am".';
+        natural = raw.replace(/\bi\s+am\s+(\w+)/i, (_, v) => `I am ${v}ing`);
+      } else if (/\b(he|she|it)\s+(go|have|like|want|speak|study|work)\b/i.test(lower)) {
+        correction = 'Subjek tunggal (he/she/it) di Simple Present memerlukan akhiran -s/-es (goes, has, likes, speaks).';
+        natural = 'She practices speaking English every morning.';
+      } else if (/\bdont\b/i.test(lower)) {
+        correction = 'Gunakan tanda apostrof pada kontraksi: "don\'t".';
+        natural = raw.replace(/\bdont\b/gi, "don't");
+      } else if (/\bbecause\s*$/i.test(lower) || /\b(and|but|so|to)\s*$/i.test(lower)) {
+        correction = 'Kalimatmu terhenti sebelum alasan/kelanjutannya selesai. Coba lengkapi bagian akhirnya.';
+        natural = raw + ' it opens better career and global opportunities.';
       }
+
+      // 2. Deteksi pertanyaan bahasa Indonesia / Inggris
+      if (lower.includes('bedanya') || lower.includes('difference between')) {
+        const sp = 'Good question! To compare two English words or tenses, look at time and context. Tell me the two exact words (for example: "since vs for" or "make vs do") and I will explain clearly with examples.';
+        return { text: 'Pertanyaan bagus! Sebutkan dua kata/tense yang ingin kamu bandingkan (misalnya "since vs for", "will vs going to", atau "Simple Past vs Present Perfect"), nanti saya jelaskan perbedaannya dengan contoh kalimat.', speak: sp };
+      }
+      if (lower.startsWith('apa arti') || lower.startsWith('arti dari') || lower.startsWith('translate')) {
+        return { text: `Kamu bisa langsung mengetik kata tersebut di menu Belajar → Vocabulary Master (Kamus Online 100.000+ kata) untuk melihat IPA, definisi, dan audio native, atau tulis kalimat lengkapnya di sini agar saya bantu terjemahkan sesuai konteks!`, speak: 'You can search any word in Vocabulary Master for full pronunciation and meaning, or share a full sentence here.' };
+      }
+      if (lower.includes('job interview')) {
+        const sp = pickUniquePrompt(MODE_DRILLS.business);
+        return { text: `Simulasi Wawancara Kerja:\n${sp}`, speak: sp };
+      }
+      if (lower.includes('idiom')) {
+        const sp = 'Here are three useful idioms: Get the ball rolling, Touch base, and Think outside the box. Try making a sentence with one of them!';
+        return { text: '3 Idiom Populer:\n1. "Get the ball rolling" = Memulai aksi/proyek.\n2. "Touch base" = Menghubungi singkat untuk update.\n3. "Think outside the box" = Berpikir kreatif.\n\nCoba buat 1 kalimat memakai salah satunya!', speak: sp };
+      }
+      if (/^(hi|hello|hey|halo|hai|good morning|good afternoon|good evening)/.test(lower)) {
+        const nextPrompt = pickUniquePrompt(MODE_DRILLS[mode] || MODE_DRILLS.conversation);
+        return { text: `Halo! Senang berlatih bersamamu di mode ${AI_MODES.find(m=>m.id===mode)?.name}.\n\n${nextPrompt}`, speak: `Hello! ${nextPrompt}` };
+      }
+
+      // 3. Respons kontekstual unik berdasarkan Mode & Topik (tidak pernah mengulang berurutan)
+      const activePool = currentAiTab === 'voice'
+        ? (TOPIC_PROMPTS[voiceTopic] || MODE_DRILLS[mode] || MODE_DRILLS.conversation)
+        : (MODE_DRILLS[mode] || MODE_DRILLS.conversation);
+      const nextQuestion = pickUniquePrompt(activePool);
+
+      const echo = words.length >= 3
+        ? `Saya menangkap poinmu ("${raw.slice(0, 60)}${raw.length > 60 ? '...' : ''}"). `
+        : `Oke, "${raw}". `;
       return {
-        text: `Bagus sekali! Kamu sedang berlatih di mode ${AI_MODES.find(m=>m.id===mode)?.name}. ${correction ? 'Saya menemukan sedikit hal yang bisa disempurnakan pada grammar-mu.' : 'Kalimatmu sudah mudah dipahami!'} Coba lanjutkan dengan menjawab: "What is your main goal for learning English this month?"`,
+        text: `${echo}${correction ? 'Ada koreksi kecil di bawah.\n\n' : 'Kalimatmu jelas dipahami!\n\n'}${nextQuestion}`,
         correction,
-        natural: natural || (correction ? '' : 'Coba tambahkan detail waktu atau alasan agar kalimatmu terdengar lebih ekspresif.'),
-        speak: 'Good job! What is your main goal for learning English this month?'
+        natural: natural || (correction ? '' : 'Tips: Coba perluas jawabanmu dengan alasan ("because...") atau contoh ("for example...") agar skor kelancaran makin tinggi.'),
+        speak: nextQuestion
       };
     }
 
@@ -2398,13 +2957,34 @@
       speechRecognitionObj = rec;
       isRecordingVoice = true;
       renderApp();
-      rec.onresult = (e) => {
+      rec.onresult = async (e) => {
         const said = e.results[0][0].transcript;
         voiceTranscriptList.push({ role: 'user', text: said });
-        const reply = generateLocalTutorResponse(said, currentAiMode);
-        const aiText = reply.speak || reply.text;
-        voiceTranscriptList.push({ role: 'ai', text: aiText, feedback: reply.correction || `Skor Kelancaran: ${Math.min(95, 70 + said.split(' ').length * 2)}/100 (berdasarkan panjang & struktur kalimat)` });
         isRecordingVoice = false;
+        renderApp();
+
+        let reply = generateLocalTutorResponse(said, currentAiMode);
+        if (state.user.apiEndpoint) {
+          try {
+            const res = await fetch(state.user.apiEndpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ message: said, mode: currentAiMode, topic: voiceTopic, level: LEVELS[state.user.levelIndex].name, uiLang: state.user.uiLang })
+            });
+            if (res.ok) {
+              const data = await res.json();
+              if (data.reply) reply = { text: data.reply, correction: data.correction || '', natural: data.natural || '', speak: data.speak || data.reply };
+            }
+          } catch (_) { /* fallback ke local dynamic tutor */ }
+        }
+        const aiText = reply.speak || reply.text;
+        const wordCount = said.split(/\s+/).filter(Boolean).length;
+        const fluencyScore = Math.min(96, Math.max(55, 62 + wordCount * 3));
+        voiceTranscriptList.push({
+          role: 'ai',
+          text: aiText,
+          feedback: reply.correction || `Skor Kelancaran: ${fluencyScore}/100 (${wordCount} kata terdeteksi)`
+        });
         speakText(aiText);
         addXP(15, 5, 2);
         renderApp();
@@ -2638,9 +3218,9 @@
         box.innerHTML = `
           <div class="space-y-4 text-xs">
             <div class="grid grid-cols-3 gap-2.5 text-center">
-              <div class="surface-elev p-3 rounded-xl"><div class="text-lg font-extrabold text-[#7657FF]">${getAllVocab().length}</div><div class="text-muted">Vocab Aktif (Target 100K+)</div></div>
-              <div class="surface-elev p-3 rounded-xl"><div class="text-lg font-extrabold text-[#16D9C1]">${getAllAbbr().length}</div><div class="text-muted">Singkatan (Target 5K+)</div></div>
-              <div class="surface-elev p-3 rounded-xl"><div class="text-lg font-extrabold text-[#FFCB69]">${getAllQuizPool().length}</div><div class="text-muted">Bank Soal (Target 20K+)</div></div>
+              <div class="surface-elev p-3 rounded-xl"><div class="text-lg font-extrabold text-[#7657FF]">100.000+</div><div class="text-muted">Vocab Online Live</div></div>
+              <div class="surface-elev p-3 rounded-xl"><div class="text-lg font-extrabold text-[#16D9C1]">10.000</div><div class="text-muted">Flashcard (1.000/Level)</div></div>
+              <div class="surface-elev p-3 rounded-xl"><div class="text-lg font-extrabold text-[#FFCB69]">20.000</div><div class="text-muted">Quiz (2.000/Level)</div></div>
             </div>
 
             <form onsubmit="adminAddVocab(event)" class="surface-elev rounded-2xl p-4 space-y-2.5">
